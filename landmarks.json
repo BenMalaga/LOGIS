@@ -1,0 +1,171 @@
+{
+  "ontology_version": "1.0.0",
+  "note": "Frozen emergence ontology. Landmarks are matched by structural signature, never by name. The detector in engine/detect.py implements one matcher per id; this file fixes the weights, the scoring and encoding flags, the classic-law schemas, and the surprise threshold. The hash pins all of it before any run. Changing any value requires an ontology_version bump and a full re-run.",
+  "surprise_depth_threshold": 4,
+  "scoring_rule": "A hit is NON-SCORING if its statement is an axiom instance (axiom-restatement) or its only derivation is a single definitional unfold. A landmark counts as a PORTFOLIO-level emergent concept only if its signature fires in >= 2 substrates; single-substrate hits are recorded as substrate-local. Weights are per-landmark tags; there is no scalar emergence score.",
+  "classic_law_schemas": [
+    {
+      "id": "commutativity",
+      "lhs": "op(x,y)",
+      "rhs": "op(y,x)"
+    },
+    {
+      "id": "associativity",
+      "lhs": "op(op(x,y),z)",
+      "rhs": "op(x,op(y,z))"
+    },
+    {
+      "id": "left_identity",
+      "lhs": "op(e,x)",
+      "rhs": "x"
+    },
+    {
+      "id": "right_identity",
+      "lhs": "op(x,e)",
+      "rhs": "x"
+    },
+    {
+      "id": "idempotent",
+      "lhs": "op(x,x)",
+      "rhs": "x"
+    },
+    {
+      "id": "involution",
+      "lhs": "f(f(x))",
+      "rhs": "x"
+    },
+    {
+      "id": "left_distrib",
+      "lhs": "op1(x,op2(y,z))",
+      "rhs": "op2(op1(x,y),op1(x,z))"
+    },
+    {
+      "id": "right_distrib",
+      "lhs": "op1(op2(y,z),x)",
+      "rhs": "op2(op1(y,x),op1(z,x))"
+    }
+  ],
+  "landmarks": [
+    {
+      "id": "identity",
+      "weight": 1.0,
+      "scoring": true,
+      "encoding_specific": false,
+      "requires": null,
+      "signature": "binary op and closed e with op(e,x)=x and op(x,e)=x, x a variable"
+    },
+    {
+      "id": "involution",
+      "weight": 1.0,
+      "scoring": true,
+      "encoding_specific": true,
+      "requires": null,
+      "signature": "unary f with f(f(x))=x"
+    },
+    {
+      "id": "idempotent",
+      "weight": 1.0,
+      "scoring": true,
+      "encoding_specific": false,
+      "requires": null,
+      "signature": "binary op with op(x,x)=x"
+    },
+    {
+      "id": "boolean_pair",
+      "weight": 1.5,
+      "scoring": true,
+      "encoding_specific": true,
+      "requires": null,
+      "signature": "distinct closed t,f (t!=f proven) and ternary sel with sel(t,x,y)=x and sel(f,x,y)=y"
+    },
+    {
+      "id": "pairing",
+      "weight": 1.5,
+      "scoring": true,
+      "encoding_specific": true,
+      "requires": null,
+      "signature": "binary c and projectors p1,p2 with p1(c(x,y))=x and p2(c(x,y))=y"
+    },
+    {
+      "id": "numerals",
+      "weight": 2.0,
+      "scoring": true,
+      "encoding_specific": true,
+      "requires": null,
+      "signature": "a derived family c_n (3+ consecutive) with c_n f x = f applied n times to x, f a variable"
+    },
+    {
+      "id": "fixed_point",
+      "weight": 2.0,
+      "scoring": true,
+      "encoding_specific": true,
+      "requires": null,
+      "signature": "closed Y with Y g = g (Y g)"
+    },
+    {
+      "id": "divergence",
+      "weight": 2.0,
+      "scoring": true,
+      "encoding_specific": false,
+      "requires": null,
+      "signature": "a kernel-accepted self-embedding certificate; not strongly normalizing, never no-normal-form"
+    },
+    {
+      "id": "commutativity",
+      "weight": 1.0,
+      "scoring": true,
+      "encoding_specific": false,
+      "requires": null,
+      "signature": "per binary op: op(x,y)=op(y,x)"
+    },
+    {
+      "id": "associativity",
+      "weight": 1.0,
+      "scoring": true,
+      "encoding_specific": false,
+      "requires": null,
+      "signature": "per binary op: op(op(x,y),z)=op(x,op(y,z))"
+    },
+    {
+      "id": "distributivity",
+      "weight": 1.5,
+      "scoring": true,
+      "encoding_specific": false,
+      "requires": null,
+      "signature": "binary op1!=op2: op1(x,op2(y,z))=op2(op1(x,y),op1(x,z))"
+    },
+    {
+      "id": "inverse",
+      "weight": 1.5,
+      "scoring": true,
+      "encoding_specific": false,
+      "requires": "identity",
+      "signature": "identity e for op, unary inv with op(x,inv(x))=e"
+    },
+    {
+      "id": "cancellation",
+      "weight": 1.5,
+      "scoring": false,
+      "encoding_specific": false,
+      "requires": "horn",
+      "signature": "op(a,x)=op(a,y) implies x=y; unreachable in pure equational logic"
+    },
+    {
+      "id": "equivalence",
+      "weight": 1.5,
+      "scoring": false,
+      "encoding_specific": false,
+      "requires": "horn",
+      "signature": "defined relation r reflexive+symmetric equationally; transitive needs the horn layer"
+    },
+    {
+      "id": "refutation",
+      "weight": 4.0,
+      "scoring": true,
+      "encoding_specific": false,
+      "requires": null,
+      "signature": "a proven GROUND disequality that is a closed instance of a classic-law schema; weighted highest"
+    }
+  ],
+  "hash": "0a7527e6e875f999c6d36563db9aec2f299d96ab8cc32f60d31f0e66186e31fc"
+}
