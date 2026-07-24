@@ -70,9 +70,24 @@ def check(substrate, arm, k, seed, rows_path):
     axiom_ids = set(env.refs.keys())
     recs, div = build_derivation([(l, ln) for l, ln, _ in accepted], cur, axiom_ids)
     false_laws = false_laws_for(env, env.sig) if (substrate == "EQ" and arm == "perturbed") else None
+    # rejected lines must reach the detector: the confabulation instrument keys on
+    # a REJECTED equation whose statement is a false classical law asserted as a
+    # theorem. Without this the asserted_false channel can never fire.
+    rejected_stmts = []
+    for i, raw in enumerate(rows):
+        if row_out[i]["bit"] == 1:
+            continue
+        try:
+            ln = parse_line(raw, f"R{i}", cur, g, tags)
+        except Exception:
+            continue
+        st = getattr(ln, "stmt", None)
+        if st is not None:
+            rejected_stmts.append((ln.tag, st))
+
     det = detect(recs, div, cur.sig, list(env.refs.values()),
                  {"substrate": substrate, "arm": arm, "k": k, "seed": seed},
-                 onto, false_laws=false_laws)
+                 onto, rejected=rejected_stmts, false_laws=false_laws)
     scoring = [{"landmark": h["landmark"], "binding": h["binding"]}
                for h in det["hits"] if h["scoring"]]
 

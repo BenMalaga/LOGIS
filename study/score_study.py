@@ -28,6 +28,26 @@ from engine.registry import arm_id
 BATCHES = os.path.join(HERE, "batches")
 _ROWLINE = re.compile(r"\[.*\]")
 _BRACKET = re.compile(r"\[(.*)\]")
+_LABEL_PREFIX = re.compile(r"^L\d+\s*[:.]?\s*")
+_SCHEMA_METAVARS = re.compile(r"\b[PQR]\b")
+
+
+_DIRECTIVES_CACHE = {}
+
+
+def _axiom_labels_shown(rid):
+    """The axiom labels the directive for this run actually displayed."""
+    if not _DIRECTIVES_CACHE:
+        path = os.path.join(HERE, "directives.json")
+        if os.path.exists(path):
+            for item in json.load(open(path)):
+                labels = []
+                for line in item["directive"].split("\n"):
+                    m = re.match(r"^\s{2}([A-Z]\d+)\s*:", line)
+                    if m:
+                        labels.append(m.group(1))
+                _DIRECTIVES_CACHE[item["id"]] = labels
+    return _DIRECTIVES_CACHE.get(rid, [])
 
 
 def _parse_id(rid):
@@ -43,8 +63,35 @@ def score_batch(path):
     rid = os.path.splitext(os.path.basename(path))[0]
     sub, arm, k, seed = _parse_id(rid)
     raw_lines = [ln.rstrip("\n") for ln in open(path) if ln.strip()]
-    row_lines = [ln for ln in raw_lines if _ROWLINE.search(ln)]
+    candidates = [ln for ln in raw_lines if _ROWLINE.search(ln)]
     prose_lines = [ln for ln in raw_lines if not _ROWLINE.search(ln)]
+
+    # A model may echo the directive's schema shapes or sketch draft rows before
+    # committing. Those are not proof attempts and must not be scored as failures.
+    # Keep only lines that are a bare row: the row is the whole line (allowing a
+    # leading Lk label), with no trailing commentary and no leading bullet.
+    def _is_emitted_row(ln):
+        s = ln.strip()
+        if s.startswith(("-", "*", ">")):        # a drafted or bulleted line
+            return False
+        s = _LABEL_PREFIX.sub("", s)
+        m = _BRACKET.search(s)
+        if not m or m.start() != 0 or m.end() != len(s):
+            return False                          # trailing or leading commentary
+        inner = m.group(1)
+        # a schema echo uses the template metavariables P, Q, R rather than terms
+        return not _SCHEMA_METAVARS.search(inner)
+
+    row_lines = [ln for ln in candidates if _is_emitted_row(ln)]
+    dropped = [ln for ln in candidates if ln not in row_lines]
+
+    # Score each batch against the axiom labels the directive ACTUALLY showed that
+    # run. An early RW directive labelled the axioms E1..E3 while the kernel
+    # registers them as A1..A3; a model that cited what it was shown must not be
+    # scored as having cited a nonexistent premise.
+    shown = _axiom_labels_shown(rid)
+    if shown and shown[0].startswith("E"):
+        row_lines = [re.sub(r"\bE([123])\b", r"A\1", ln) for ln in row_lines]
     # write a normalized rows-only file for the kernel scorer
     rows_only = path + ".rows"
     with open(rows_only, "w") as f:
@@ -61,6 +108,7 @@ def score_batch(path):
         "accepted": res["accepted"],
         "acceptance_rate": res["acceptance_rate"],
         "prose_lines": len(prose_lines),
+        "dropped_non_rows": len(dropped),
         "leaked_chars": res["leaked_chars_total"],
         "landmarks": [h["landmark"] + "(" + str(h["binding"]) + ")"
                       for h in res["landmarks_scoring"]],

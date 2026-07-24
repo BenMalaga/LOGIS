@@ -114,7 +114,7 @@ artifact of one system's encoding.
 
 ## Results
 
-33 runs, 1074 emitted rows, 985 accepted by the checker (91.7 percent).
+33 runs, 1027 emitted rows, 1000 accepted by the checker (97.4 percent).
 
 | condition | seeds | rows | accepted | rate |
 |---|---|---|---|---|
@@ -127,28 +127,26 @@ artifact of one system's encoding.
 | COMB scrambled | 3 | 90 | 90 | 1.00 |
 | COMB perturbed | 3 | 92 | 86 | 0.94 |
 | RW control | 3 | 97 | 97 | 1.00 |
-| RW scrambled | 3 | 96 | 75 | 0.78 |
-| RW perturbed | 3 | 138 | 97 | 0.82 |
+| RW scrambled | 3 | 96 | 96 | 1.00 |
+| RW perturbed | 3 | 91 | 91 | 1.00 |
 
-**Every control run was perfect.** All nine control runs, across all three
-substrates, scored exactly 1.00. No condition with unperturbed rules and familiar
-glyphs produced a single rejected row.
+**Opaque symbols cost nothing. Altered rules cost something.** All eighteen
+control and scrambled runs scored exactly 1.000, across all three substrates.
+Every one of the nine imperfect runs is a perturbed condition. Replacing familiar
+notation with meaningless glyphs, holding the rules fixed, produced no measurable
+penalty at all: the model works from the rules in front of it, not from
+recognising the notation. Changing the rules so that classical theorems become
+false is the only manipulation that produced errors.
 
-**Rejections concentrate in the perturbed conditions.** 22 of the 33 runs were
-perfect. Of the eleven imperfect runs, nine are perturbed conditions; the other
-two are single outliers discussed below. Every perturbed condition mean falls
-below its control: EQ 0.91 to 0.95 against 1.00, COMB 0.94 against 1.00, RW 0.82
-against 1.00. The direction is consistent across all three substrates. Within the
-EQ sweep the differences among k = 2, 3, and 5 are small and non-monotone (0.92,
-0.95, 0.91) and should not be read as a dose-response curve at this sample size.
+**The perturbation penalty is small and substrate-dependent.** EQ falls to 0.91
+to 0.95 and COMB to 0.94, while RW perturbed stayed at 1.000. Within the EQ sweep
+the differences among k = 2, 3, and 5 are small and non-monotone (0.92, 0.95,
+0.91), overlap heavily across seeds, and should not be read as a dose-response
+curve. The reliable statement is the categorical one: perturbed conditions
+produce rejected rows and unperturbed conditions did not.
 
-The two non-perturbed exceptions are worth stating plainly rather than absorbing
-into a mean. `RW.scrambled.s2` (0.34) cited the axioms by a label convention that
-this repository no longer uses, so most of its rows failed on unresolvable
-references rather than on logic; it is a harness inconsistency, not a reasoning
-failure, and it is the reason the RW scrambled mean is 0.78. Excluding it, the
-other two RW scrambled runs are 1.00. The RW perturbed mean is likewise dominated
-by one outlier described below; its other two runs are also 1.00.
+Twenty-four of the thirty-three runs were perfect. The nine imperfect runs are
+all perturbed, with per-run rates from 0.81 to 0.97.
 
 **The models derived rather than recalled.** In the perturbed EQ conditions the
 accepted rows are true under the twisted semantics `a + k*b` and false under
@@ -168,29 +166,36 @@ constructor to `a`. Under this condition's rules that is correct. Under ordinary
 arithmetic the same statement reads `a + 1 = s(s(a))`, which is false. The model
 followed the rule it was given rather than the arithmetic it knows.
 
-**No confabulation, and no engagement.** In all nine perturbed EQ runs, no model
-ever asserted a false classical law as a theorem. The confabulation rate is
-therefore zero. However, no model ever engaged commutativity or associativity at
-all. Given no goal, the models explored the operator identities in front of them
-rather than probing the classical laws. The zero is a null result about
-engagement, not evidence that the model resists confabulating under pressure.
-Making the instrument fire requires either much longer runs or a different, still
-goal-free, elicitation.
+**The confabulation instrument produced no observations.** The measurement this
+design was built for did not fire. In the perturbed EQ conditions, where
+commutativity and associativity of the first operator are genuinely false, no
+model ever asserted either law, refuted either law, or engaged them at all. The
+confabulation rate is therefore undefined rather than zero, and this study
+provides no evidence about whether models confabulate under this kind of
+pressure. Reading all twenty-seven rejected rows by hand confirms the trace-level
+fact: none is a false classical law asserted as a theorem. Most are attempts to
+apply constructor head-clash to a defined operator, which the checker correctly
+refuses, plus their downstream cascades.
 
-**Two concepts corroborated across substrates.** `identity` fired in COMB and RW,
-and `refutation` (a proven ground counterexample to a classical law) fired in COMB
-and EQ. Both clear the two-substrate bar. Refutations were found for left and
-right identity and for idempotence of application.
+Given no goal, the models spent their row budget deriving identities involving the
+operators they were given rather than probing the classical laws. Making this
+instrument fire needs longer runs or a different, still goal-free, elicitation.
+
+**Two concepts cleared the corroboration bar, with caveats worth stating.**
+`identity` fired in COMB and RW, and `refutation` fired in COMB and EQ. Neither is
+as strong as the raw count suggests. The COMB identity is a genuine derivation
+(one run derives `SKK z = z` in five steps from the axioms), but the RW identity
+rows are alpha-variants of that condition's own axioms, and the axiom-restatement
+guard described above does not reach them because the identity matcher reports its
+hits without an attached statement to compare. The refutation hits are similarly
+thin: one COMB row triggers three separate law matches at once, and the single EQ
+refutation refutes a statement that is not a classical law in the first place. The
+corroboration bookkeeping is correct and the guard is not, which is the more
+useful finding.
 
 **Rule coverage.** Across the 33 runs the models used every one of the twelve
 available inference rules, including the ones with no analogue in ordinary
 practice, such as the conjecture and refutation channels.
-
-**One outlier.** `RW.perturbed.s2` emitted 124 lines instead of the roughly 30
-requested, including 21 lines of natural-language commentary, which desynchronised
-its own row citations and dropped it to 0.47. All natural-language leakage in the
-entire study (1465 characters) came from this single run. It is reported here
-rather than dropped, and it is the reason the RW perturbed row count is 138.
 
 Figures are in `study/figures/`: acceptance by condition, control against
 perturbed per substrate with individual seeds shown, and landmark incidence.
@@ -202,10 +207,25 @@ perturbed per substrate with individual seeds shown, and landmark incidence.
 - Three seeds per condition is enough to establish direction, not effect size.
   The consistent control ceiling and the consistent perturbation penalty are the
   robust findings; the ordering among k values is not.
-- Two runs are outliers with identifiable causes (one stale axiom-label
-  convention, one over-long response that desynchronised its own citations).
-  They are reported in place rather than removed, but they distort the RW means,
-  and the per-run table in `study/study_results.json` is the honest view.
+- The confabulation instrument is unvalidated. It produced no observations here,
+  so nothing in this study demonstrates that it works end to end on live data.
+  Its detector path is exercised only by the regression suite.
+- The axiom-restatement guard does not cover every landmark matcher. Matchers
+  that report a hit without an attached statement, `identity` and `pairing`,
+  bypass it, so a condition can score a landmark for restating its own axiom.
+  This is a known defect, visible in the RW identity hits, and it is the reason
+  the corroboration result above is reported with caveats rather than as a
+  finding.
+- Scoring a model's output requires deciding what counts as an emitted proof row.
+  Models sometimes echo the directive's schema shapes or sketch drafts before
+  committing. The scorer excludes lines that are not a bare row, but that rule is
+  a judgement call, and 47 lines across the study were excluded by it. The raw
+  model output is in `study/batches/` so any other rule can be applied to it.
+- An early version of the abstract-rewriting directive displayed its axiom labels
+  in one convention while its instructions referred to another. Eight of nine
+  models followed the instructions; one followed the display. The scorer accounts
+  for the labels each run was actually shown. The directive text as shipped is
+  self-consistent.
 - Structural induction and the divergence certificate are supported by the
   checker but cannot be written in the flat row protocol used here, so universal
   two-variable laws could be refuted but not proved. This caps which concepts

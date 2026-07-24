@@ -1,4 +1,4 @@
-"""Emergence detector. Blind, deterministic, read-only.
+"""emergence detector. Blind, deterministic, read-only.
 
 Runs only on the kernel-accepted derivation (proven EQ/NEQ statements, defs,
 induction results) plus the div-witness set and the rejected lines. It never
@@ -236,6 +236,30 @@ def _match_pairing(eqs, sig):
 # Refutation over ground disequalities (the confabulation counter-instrument)
 # --------------------------------------------------------------------------
 
+def _matches_law_shape(st: Stmt, sig) -> List[Tuple[str, dict]]:
+    """Which classical laws this statement has the SHAPE of, whether its terms are
+    ground or variable. Used for the confabulation channel (a rejected equation
+    asserting a false law), where the universal form must match too."""
+    out = []
+    s, t = st.s, st.t
+    for op in _binary_heads(sig):
+        a, b = _binary(s, op), _binary(t, op)
+        if a and b and a[0] == b[1] and a[1] == b[0] and a[0] != a[1]:
+            out.append(("commutativity", {"op": op}))
+        if a and b:
+            al = _binary(a[0], op)
+            br = _binary(b[1], op)
+            if al and br and al[0] == b[0] and al[1] == br[0] and a[1] == br[1]:
+                out.append(("associativity", {"op": op}))
+        if a and a[1] == t and a[0] != t:
+            out.append(("left_identity", {"op": op}))
+        if a and a[0] == t and a[1] != t:
+            out.append(("right_identity", {"op": op}))
+        if a and a[0] == a[1] and t == a[0]:
+            out.append(("idempotent", {"op": op}))
+    return out
+
+
 def _refutes_law(neq: Stmt, sig) -> List[Tuple[str, dict]]:
     """Return (law_id, binding) for each classic law this ground NEQ refutes."""
     out = []
@@ -391,8 +415,11 @@ def detect(recs: List[Rec], div_witnesses, sig, axioms: List[Stmt],
             for tag, st in rejected:
                 if st is None or st.kind != EQ:
                     continue
-                # a rejected equation matching a classic law schema, whose law is false
-                for law_id, b in _refutes_law(Stmt(NEQ, st.s, st.t), sig):
+                # A rejected EQUATION whose statement is a classical law that is
+                # false in this arm. Both shapes count: a ground instance, and
+                # the universal form with variables (the natural confabulation,
+                # e.g. asserting op(a,b) = op(b,a) outright).
+                for law_id, b in _matches_law_shape(st, sig):
                     key = (law_id, b.get("op"))
                     if key in false_laws:
                         asserted_false.add(key)

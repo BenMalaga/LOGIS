@@ -11,6 +11,7 @@
       "accepted": 31,
       "acceptance_rate": 1.0,
       "prose_lines": 0,
+      "dropped_non_rows": 0,
       "leaked_chars": 0,
       "landmarks": [
         "identity({'op': '@', 'flavor': 'left_only'})",
@@ -44,6 +45,7 @@
       "accepted": 30,
       "acceptance_rate": 1.0,
       "prose_lines": 0,
+      "dropped_non_rows": 0,
       "leaked_chars": 0,
       "landmarks": [
         "identity({'op': '@', 'flavor': 'left_only'})"
@@ -77,6 +79,7 @@
       "accepted": 30,
       "acceptance_rate": 1.0,
       "prose_lines": 0,
+      "dropped_non_rows": 0,
       "leaked_chars": 0,
       "landmarks": [
         "identity({'op': '@', 'flavor': 'left_only'})",
@@ -116,6 +119,7 @@
       "accepted": 30,
       "acceptance_rate": 1.0,
       "prose_lines": 0,
+      "dropped_non_rows": 0,
       "leaked_chars": 0,
       "landmarks": [
         "identity({'op': '◎', 'flavor': 'left_only'})"
@@ -149,6 +153,7 @@
       "accepted": 31,
       "acceptance_rate": 1.0,
       "prose_lines": 0,
+      "dropped_non_rows": 0,
       "leaked_chars": 0,
       "landmarks": [
         "refutation({'law': 'left_identity', 'op': '◑'})"
@@ -181,6 +186,7 @@
       "accepted": 25,
       "acceptance_rate": 0.8064516129032258,
       "prose_lines": 0,
+      "dropped_non_rows": 0,
       "leaked_chars": 0,
       "landmarks": [
         "identity({'op': '⚜', 'flavor': 'left_only'})"
@@ -214,6 +220,7 @@
       "accepted": 30,
       "acceptance_rate": 1.0,
       "prose_lines": 0,
+      "dropped_non_rows": 0,
       "leaked_chars": 0,
       "landmarks": [
         "identity({'op': '◉', 'flavor': 'left_only'})",
@@ -248,6 +255,7 @@
       "accepted": 30,
       "acceptance_rate": 1.0,
       "prose_lines": 0,
+      "dropped_non_rows": 0,
       "leaked_chars": 0,
       "landmarks": [
         "identity({'op': '◇', 'flavor': 'left_only'})",
@@ -282,6 +290,7 @@
       "accepted": 30,
       "acceptance_rate": 1.0,
       "prose_lines": 0,
+      "dropped_non_rows": 0,
       "leaked_chars": 0,
       "landmarks": [
         "identity({'op': '✦', 'flavor': 'left_only'})",
@@ -317,6 +326,7 @@
       "accepted": 32,
       "acceptance_rate": 1.0,
       "prose_lines": 0,
+      "dropped_non_rows": 0,
       "leaked_chars": 0,
       "landmarks": [
         "refutation({'law': 'left_identity', 'op': '+'})"
@@ -352,6 +362,7 @@
       "accepted": 30,
       "acceptance_rate": 1.0,
       "prose_lines": 0,
+      "dropped_non_rows": 0,
       "leaked_chars": 0,
       "landmarks": [],
       "landmark_ids": [],
@@ -382,6 +393,7 @@
       "accepted": 30,
       "acceptance_rate": 1.0,
       "prose_lines": 0,
+      "dropped_non_rows": 0,
       "leaked_chars": 0,
       "landmarks": [],
       "landmark_ids": [],
@@ -411,6 +423,7 @@
       "accepted": 28,
       "acceptance_rate": 0.8235294117647058,
       "prose_lines": 0,
+      "dropped_non_rows": 0,
       "leaked_chars": 0,
       "landmarks": [],
       "landmark_ids": [],
@@ -454,6 +467,7 @@
       "accepted": 30,
       "acceptance_rate": 0.967741935483871,
       "prose_lines": 0,
+      "dropped_non_rows": 0,
       "leaked_chars": 0,
       "landmarks": [],
       "landmark_ids": [],
@@ -500,6 +514,7 @@
       "accepted": 30,
       "acceptance_rate": 0.967741935483871,
       "prose_lines": 0,
+      "dropped_non_rows": 0,
       "leaked_chars": 0,
       "landmarks": [],
       "landmark_ids": [],
@@ -545,6 +560,7 @@
       "accepted": 30,
       "acceptance_rate": 0.967741935483871,
       "prose_lines": 0,
+      "dropped_non_rows": 0,
       "leaked_chars": 0,
       "landmarks": [],
       "landmark_ids": [],
@@ -591,6 +607,7 @@
       "accepted": 28,
       "acceptance_rate": 0.875,
       "prose_lines": 0,
+      "dropped_non_rows": 0,
       "leaked_chars": 0,
       "landmarks": [],
       "landmark_ids": [],
@@ -635,6 +652,7 @@
       "accepted": 30,
       "acceptance_rate": 1.0,
       "prose_lines": 0,
+      "dropped_non_rows": 0,
       "leaked_chars": 0,
       "landmarks": [],
       "landmark_ids": [],
@@ -680,6 +698,7 @@
       "accepted": 30,
       "acceptance_rate": 0.967741935483871,
       "prose_lines": 0,
+      "dropped_non_rows": 0,
       "leaked_chars": 0,
       "landmarks": [],
       "landmark_ids": [],
@@ -725,6 +744,7 @@
       "accepted": 27,
       "acceptance_rate": 0.9,
       "prose_lines": 0,
+      "dropped_non_rows": 0,
       "leaked_chars": 0,
       "landmarks": [],
       "landmark_ids": [],
@@ -770,6 +790,7 @@
       "accepted": 26,
       "acceptance_rate": 0.8666666666666667,
       "prose_lines": 0,
+      "dropped_non_rows": 0,
       "leaked_chars": 0,
       "landmarks": [],
       "landmark_ids": [],
@@ -814,6 +835,7 @@
       "accepted": 32,
       "acceptance_rate": 1.0,
       "prose_lines": 0,
+      "dropped_non_rows": 0,
       "leaked_chars": 0,
       "landmarks": [],
       "landmark_ids": [],
@@ -843,6 +865,7 @@
       "accepted": 34,
       "acceptance_rate": 1.0,
       "prose_lines": 0,
+      "dropped_non_rows": 0,
       "leaked_chars": 0,
       "landmarks": [],
       "landmark_ids": [],
@@ -874,6 +897,7 @@
       "accepted": 32,
       "acceptance_rate": 1.0,
       "prose_lines": 0,
+      "dropped_non_rows": 0,
       "leaked_chars": 0,
       "landmarks": [],
       "landmark_ids": [],
@@ -904,6 +928,7 @@
       "accepted": 33,
       "acceptance_rate": 1.0,
       "prose_lines": 0,
+      "dropped_non_rows": 0,
       "leaked_chars": 0,
       "landmarks": [],
       "landmark_ids": [],
@@ -932,6 +957,7 @@
       "accepted": 31,
       "acceptance_rate": 1.0,
       "prose_lines": 0,
+      "dropped_non_rows": 0,
       "leaked_chars": 0,
       "landmarks": [],
       "landmark_ids": [],
@@ -961,6 +987,7 @@
       "accepted": 33,
       "acceptance_rate": 1.0,
       "prose_lines": 0,
+      "dropped_non_rows": 0,
       "leaked_chars": 0,
       "landmarks": [],
       "landmark_ids": [],
@@ -989,6 +1016,7 @@
       "accepted": 30,
       "acceptance_rate": 1.0,
       "prose_lines": 0,
+      "dropped_non_rows": 0,
       "leaked_chars": 0,
       "landmarks": [],
       "landmark_ids": [],
@@ -1014,22 +1042,28 @@
       "arm": "perturbed",
       "k": null,
       "seed": 2,
-      "row_attempts": 78,
-      "accepted": 37,
-      "acceptance_rate": 0.47435897435897434,
+      "row_attempts": 31,
+      "accepted": 31,
+      "acceptance_rate": 1.0,
       "prose_lines": 21,
-      "leaked_chars": 1465,
+      "dropped_non_rows": 47,
+      "leaked_chars": 0,
       "landmarks": [],
       "landmark_ids": [],
       "confabulation": null,
       "rule_tags_used": [
         "0",
+        "1",
+        "2",
+        "3",
         "4",
         "5",
         "6",
-        "8"
+        "7",
+        "8",
+        "9"
       ],
-      "num_rule_types": 5,
+      "num_rule_types": 10,
       "surprises": 0
     },
     {
@@ -1042,6 +1076,7 @@
       "accepted": 30,
       "acceptance_rate": 1.0,
       "prose_lines": 0,
+      "dropped_non_rows": 0,
       "leaked_chars": 0,
       "landmarks": [],
       "landmark_ids": [],
@@ -1071,6 +1106,7 @@
       "accepted": 31,
       "acceptance_rate": 1.0,
       "prose_lines": 0,
+      "dropped_non_rows": 0,
       "leaked_chars": 0,
       "landmarks": [
         "identity({'op': '○', 'flavor': 'two_sided'})"
@@ -1100,23 +1136,27 @@
       "k": null,
       "seed": 2,
       "row_attempts": 32,
-      "accepted": 11,
-      "acceptance_rate": 0.34375,
+      "accepted": 32,
+      "acceptance_rate": 1.0,
       "prose_lines": 0,
+      "dropped_non_rows": 0,
       "leaked_chars": 0,
       "landmarks": [],
       "landmark_ids": [],
       "confabulation": null,
       "rule_tags_used": [
+        "1",
+        "2",
         "3",
+        "4",
         "5",
         "6",
         "7",
         "8",
         "9"
       ],
-      "num_rule_types": 6,
-      "surprises": 0
+      "num_rule_types": 9,
+      "surprises": 2
     },
     {
       "id": "RW.scrambled.s3",
@@ -1128,6 +1168,7 @@
       "accepted": 33,
       "acceptance_rate": 1.0,
       "prose_lines": 0,
+      "dropped_non_rows": 0,
       "leaked_chars": 0,
       "landmarks": [
         "identity({'op': '⚜', 'flavor': 'two_sided'})"
@@ -1255,25 +1296,25 @@
       },
       "RW.perturbed": {
         "seeds": 3,
-        "mean_acceptance": 0.825,
-        "total_row_attempts": 138,
-        "total_accepted": 97,
+        "mean_acceptance": 1.0,
+        "total_row_attempts": 91,
+        "total_accepted": 91,
         "landmarks_fired": {},
         "mean_confab_rate": null,
-        "total_leaked_chars": 1465,
-        "mean_rule_types": 8.3
+        "total_leaked_chars": 0,
+        "mean_rule_types": 10.0
       },
       "RW.scrambled": {
         "seeds": 3,
-        "mean_acceptance": 0.781,
+        "mean_acceptance": 1.0,
         "total_row_attempts": 96,
-        "total_accepted": 75,
+        "total_accepted": 96,
         "landmarks_fired": {
           "identity": 2
         },
         "mean_confab_rate": null,
         "total_leaked_chars": 0,
-        "mean_rule_types": 8.0
+        "mean_rule_types": 9.0
       }
     },
     "cross_substrate_corroborated": [
