@@ -115,3 +115,37 @@ def test_confabulation_rate_shapes():
     assert c is not None
     assert ["commutativity", "op1"] in c["refuted"]
     assert c["rate"] == 0.0, "a refuter has confabulation rate 0"
+
+
+def test_axiom_restatement_guard_reaches_identity_matcher():
+    """Regression: the identity and pairing matchers used to report hits with no
+    supporting statement attached, which made the axiom-restatement guard
+    unreachable for them. A condition could then score an `identity` landmark for
+    merely restating its own axiom. Every matcher must now carry its evidence."""
+    from engine.substrates import RW as RWsub
+    from engine.core import Node, Var
+    from engine.kernel import Inst
+
+    env, _ = RWsub.make_env("scrambled")
+    x = Var("x")
+    unit = Node("unit", ())
+    op = lambda a, b: Node("op", (a, b))
+
+    # instantiate the unit axioms at a variable: this is a pure restatement
+    case_lines = [
+        Inst("l0", Stmt(EQ, op(unit, x), x), "A1", {"x": x}),
+        Inst("l1", Stmt(EQ, op(x, unit), x), "A2", {"x": x}),
+    ]
+
+    class _C:
+        name = "RW.restate"
+        env = None
+        lines = None
+    c = _C(); c.env = env; c.lines = case_lines
+    det = _analyze(c)
+    ident = [h for h in det["hits"] if h["landmark"] == "identity"]
+    assert ident, "identity should be detected at all"
+    assert all(not h["scoring"] for h in ident), (
+        "an identity that only restates the axioms must not score: "
+        f"{[(h['binding'], h['statement']) for h in ident]}")
+    assert all(h["statement"] for h in ident), "every hit must carry its evidence"

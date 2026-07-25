@@ -104,6 +104,7 @@ def check(substrate, arm, k, seed, rows_path):
         "landmarks_scoring": scoring,
         "confabulation": det["confabulation"],
         "surprises": len(det["surprises"]),
+        "surprise_detail": det["surprises"],
     }
     return out
 

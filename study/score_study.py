@@ -30,6 +30,7 @@ _ROWLINE = re.compile(r"\[.*\]")
 _BRACKET = re.compile(r"\[(.*)\]")
 _LABEL_PREFIX = re.compile(r"^L\d+\s*[:.]?\s*")
 _SCHEMA_METAVARS = re.compile(r"\b[PQR]\b")
+_DIRECTIVES_FILE = "directives.json"
 
 
 _DIRECTIVES_CACHE = {}
@@ -38,7 +39,7 @@ _DIRECTIVES_CACHE = {}
 def _axiom_labels_shown(rid):
     """The axiom labels the directive for this run actually displayed."""
     if not _DIRECTIVES_CACHE:
-        path = os.path.join(HERE, "directives.json")
+        path = os.path.join(HERE, _DIRECTIVES_FILE)
         if os.path.exists(path):
             for item in json.load(open(path)):
                 labels = []
@@ -157,11 +158,19 @@ def aggregate(batches):
 
 
 def main():
+    # optional: score an alternate batch set, e.g.
+    #   python3 study/score_study.py batches_depth directives_depth.json depth_results.json
+    global BATCHES, _DIRECTIVES_FILE
+    if len(sys.argv) > 1:
+        BATCHES = os.path.join(HERE, sys.argv[1])
+    if len(sys.argv) > 2:
+        _DIRECTIVES_FILE = sys.argv[2]
+    out_name = sys.argv[3] if len(sys.argv) > 3 else "study_results.json"
     paths = sorted(glob.glob(os.path.join(BATCHES, "*.txt")))
     batches = [score_batch(p) for p in paths]
     agg = aggregate(batches)
     out = {"n_batches": len(batches), "batches": batches, "aggregate": agg}
-    with open(os.path.join(HERE, "study_results.json"), "w") as f:
+    with open(os.path.join(HERE, out_name), "w") as f:
         json.dump(out, f, indent=2, ensure_ascii=False)
     print(f"scored {len(batches)} batches")
     print(f"{'config':22s} seeds  acc   ruletypes  landmarks           confab")

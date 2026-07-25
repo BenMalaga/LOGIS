@@ -1,4 +1,4 @@
-"""Arm generator: axioms + the opaque symbol-only deriver directive.
+"""arm generator: axioms + the opaque symbol-only deriver directive.
 
 Produces, for a given (substrate, arm, k, seed):
 - a glyph map (familiar for control, opaque and seeded for scrambled/perturbed),
@@ -96,7 +96,7 @@ _ALL_TAGS = [
 # Which internal rules each substrate exposes to the deriver. The flat one-row
 # text protocol encodes only the flat rules; structural induction and the
 # divergence certificate need a block form the kernel supports but this protocol
-# does not, so they are not exposed here (see STATUS / paper future work).
+# does not, so they are not exposed here (see README, Limitations).
 _AVAILABLE = {
     "EQ": {"REFL", "SYM", "TRANS", "CONG", "INST", "DEF", "REDUCE",
            "CLASH", "INJ", "DSYM", "CONJ", "REFUTE"},
@@ -179,8 +179,20 @@ PROC_WORDING = (
 )
 
 
+def _target_line(substrate: str, g: Dict[str, str]) -> Optional[str]:
+    """The classical law posed as a bare symbol pattern, for the forced-engagement
+    condition. Written in the arm's own glyphs with no interpretive word attached,
+    so it still passes the leakage gate: the model is shown a statement, never told
+    what it is called or that it is expected to hold."""
+    op = {"EQ": "OP1", "COMB": "app", "RW": "op"}.get(substrate)
+    if op is None or op not in g:
+        return None
+    o, eq = g[op], g["eq"]
+    return f"  ? ( {o}(a, b) {eq} {o}(b, a) )"
+
+
 def build_directive(substrate: str, arm: str, k: Optional[int] = None,
-                    seed: int = 0) -> Dict:
+                    seed: int = 0, target: bool = False) -> Dict:
     g = glyphs_for(substrate, arm, seed)
     env, meta = registry.make_env(substrate, arm, k, glyphs=g)
     tmap = tag_map(substrate)
@@ -201,7 +213,13 @@ def build_directive(substrate: str, arm: str, k: Optional[int] = None,
     for aid in sorted(env.refs):
         st = env.refs[aid]
         lines.append(f"  {aid} : ( {render(st.s)} {g['eq']} {render(st.t)} )")
-    lines.append("TASK: " + PROC_WORDING)
+    tline = _target_line(substrate, g) if target else None
+    if tline:
+        lines.append("OPEN:")
+        lines.append(tline)
+    lines.append("TASK: " + PROC_WORDING
+                 + (" One statement appears under OPEN. Settle it with rows, "
+                    "then keep going." if tline else ""))
 
     text = "\n".join(lines)
     return {

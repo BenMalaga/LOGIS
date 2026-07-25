@@ -1,4 +1,4 @@
-"""emergence detector (G5). Blind, deterministic, read-only.
+"""Emergence detector. Blind, deterministic, read-only.
 
 Runs only on the kernel-accepted derivation (proven EQ/NEQ statements, defs,
 induction results) plus the div-witness set and the rejected lines. It never
