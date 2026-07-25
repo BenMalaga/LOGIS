@@ -87,6 +87,31 @@ def render_line(line, g: Dict[str, str], inv_tags: Dict[str, int]) -> str:
 # Parse an opaque text row into a kernel line
 # --------------------------------------------------------------------------
 
+
+class IndOpen:
+    """Marker row: begin a structural-induction block over variable `var` with
+    body `stmt`. Not a judgement; carries no proof force on its own."""
+    tag = "IND_OPEN"
+    def __init__(self, lid, var, stmt):
+        self.id, self.var, self.stmt = lid, var, stmt
+
+
+class IndCase:
+    """Marker row: begin the part of the block for constructor `head`, binding
+    fresh eigenvariables `eigen`."""
+    tag = "IND_CASE"
+    def __init__(self, lid, head, eigen):
+        self.id, self.head, self.eigen = lid, head, tuple(eigen)
+
+
+class IndClose:
+    """Marker row: close the block. The accumulated parts are assembled into a
+    single kernel Induct line and checked as a unit."""
+    tag = "IND_CLOSE"
+    def __init__(self, lid):
+        self.id = lid
+
+
 class ParseLineError(Exception):
     pass
 
@@ -306,6 +331,18 @@ def parse_line(text: str, lid: str, env: Env, g: Dict[str, str],
     if rule == "CONJ":
         kind, a, b = _split_judgement(body_s, g)
         return Conj(lid, Stmt(kind, T(a), T(b)))
+    if rule == "IND_OPEN":
+        var = (aux_s or "").split("=")[-1].strip() or "a"
+        kind, a, b = _split_judgement(body_s, g)
+        return IndOpen(lid, var, Stmt(kind, T(a), T(b)))
+    if rule == "IND_CASE":
+        # aux is like "h=Sc e=b" or just "Sc b"
+        toks = [t.split("=")[-1].strip() for t in re.split(r"[,\s]+", (aux_s or "").strip()) if t]
+        if not toks:
+            raise ParseLineError("IND_CASE needs a head")
+        return IndCase(lid, toks[0], toks[1:])
+    if rule == "IND_CLOSE":
+        return IndClose(lid)
     if rule == "REFUTE":
         return Refute(lid, ref(0), ref(1))
     raise ParseLineError(f"tag {tag_i} not supported by the flat text protocol")

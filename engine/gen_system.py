@@ -91,6 +91,10 @@ _ALL_TAGS = [
     ("REFL", 0), ("SYM", 1), ("TRANS", 2), ("CONG", 3), ("INST", 4),
     ("DEF", 5), ("REDUCE", 6), ("CLASH", 7), ("INJ", 8), ("DSYM", 9),
     ("INDUCT", 10), ("CONJ", 11), ("DIV", 12), ("REFUTE", 13),
+    # Block markers for structural induction, appended LAST on purpose: tags are
+    # numbered densely in this order, so anything inserted earlier would shift the
+    # numbers a model was shown in previous runs and make them incomparable.
+    ("IND_OPEN", 14), ("IND_CASE", 15), ("IND_CLOSE", 16),
 ]
 
 # Which internal rules each substrate exposes to the deriver. The flat one-row
@@ -106,14 +110,27 @@ _AVAILABLE = {
            "DSYM", "CONJ", "REFUTE"},
 }
 
+# Structural induction needs free constructors, so it is offered only where the
+# substrate has them. RW has none and never gets it. Enabled per run by the
+# `induction` flag, which appends the three block markers to the tags above.
+_INDUCTION_TAGS = ("IND_OPEN", "IND_CASE", "IND_CLOSE")
+# Only EQ declares an inductive sort with free constructors. COMB and RW
+# declare none, so induction is not meaningful there and is never offered.
+_INDUCTION_OK = {"EQ"}
 
-def tag_map(substrate: str) -> Dict[int, str]:
+
+def tag_map(substrate: str, induction: bool = False) -> Dict[int, str]:
     """Opaque integer -> internal rule, for the rules this substrate exposes.
-    Integers are assigned densely in a fixed order so they carry no meaning."""
+    Integers are assigned densely in a fixed order so they carry no meaning.
+    With induction on, the three block markers are appended, which leaves every
+    existing number unchanged so runs stay comparable."""
+    avail = set(_AVAILABLE[substrate])
+    if induction and substrate in _INDUCTION_OK:
+        avail |= set(_INDUCTION_TAGS)
     out = {}
     i = 0
     for name, _ in _ALL_TAGS:
-        if name in _AVAILABLE[substrate]:
+        if name in avail:
             out[i] = name
             i += 1
     return out
@@ -149,6 +166,15 @@ def _schema_fields(g: Dict[str, str]) -> Dict[str, tuple]:
         "DSYM":  ("i", "", f"{MB} {neq} {MA}", f"i: ( {MA} {neq} {MB} )"),
         "CONJ":  ("", "", f"? ( {MA} {eq} {MB} )", ""),
         "REFUTE": ("i j", "", "x i", f"i: ? ( {MA} {eq} {MB} )  j: ( {MA} {neq} {MB} )"),
+        # block markers: open a group over a variable, start one part per head,
+        # close the group. Described only by shape, never by name.
+        "IND_OPEN": ("", "v", f"{MA} {eq} {MB}", "opens a span over v"),
+        "IND_CASE": ("", "h e", "",
+                     "starts the part for head h with fresh e; inside, the shape "
+                     "at e may be cited as IH"),
+        "IND_CLOSE": ("", "", "",
+                      "closes it once every head has a part; then the shape holds "
+                      "for all terms"),
     }
 
 
@@ -192,10 +218,11 @@ def _target_line(substrate: str, g: Dict[str, str]) -> Optional[str]:
 
 
 def build_directive(substrate: str, arm: str, k: Optional[int] = None,
-                    seed: int = 0, target: bool = False) -> Dict:
+                    seed: int = 0, target: bool = False,
+                    induction: bool = False) -> Dict:
     g = glyphs_for(substrate, arm, seed)
     env, meta = registry.make_env(substrate, arm, k, glyphs=g)
-    tmap = tag_map(substrate)
+    tmap = tag_map(substrate, induction=induction)
     fields = _schema_fields(g)
 
     lines = []

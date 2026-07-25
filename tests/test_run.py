@@ -150,3 +150,67 @@ def test_bare_numeric_refs_and_missing_refs():
             assert False, f"should have been rejected: {row}"
         except ParseLineError:
             pass
+
+
+def _ind_rows(inv, O="O", S="s", P="+", E="="):
+    return [
+        f"[ {inv['IND_OPEN']} |  | v=a | {P}({O}, a) {E} a ]",
+        f"[ {inv['IND_CASE']} |  | h={O} |  ]",
+        f"[ {inv['INST']} | A1 | a:={O} | {P}({O}, {O}) {E} {O} ]",
+        f"[ {inv['IND_CASE']} |  | h={S} e=b |  ]",
+        f"[ {inv['INST']} | A2 | a:={O}, b:=b | {P}({O}, {S}(b)) {E} {S}({P}({O}, b)) ]",
+        f"[ {inv['CONG']} | IH0 | {S}(□) | {S}({P}({O}, b)) {E} {S}(b) ]",
+        f"[ {inv['TRANS']} | L4 L5 |  | {P}({O}, {S}(b)) {E} {S}(b) ]",
+        f"[ {inv['IND_CLOSE']} |  |  |  ]",
+    ]
+
+
+def _run_rows(rows):
+    import os
+    import tempfile
+    from engine.check_rows import check
+    fd, path = tempfile.mkstemp(suffix=".rows")
+    with os.fdopen(fd, "w") as f:
+        f.write("\n".join(rows) + "\n")
+    return check("EQ", "control", 1, 1, path, induction=True)
+
+
+def test_induction_block_protocol():
+    """The block form lets a model prove a universal law, which the flat protocol
+    cannot express. A valid induction is accepted and its conclusion becomes
+    citable; an incomplete or false one is rejected for the right reason. Row
+    accounting must balance: one verdict out per row in."""
+    from engine.gen_system import tag_map
+    tags = tag_map("EQ", induction=True)
+    inv = {v: k for k, v in tags.items()}
+
+    good = _ind_rows(inv)
+    res = _run_rows(good)
+    assert res["accepted"] == res["rows_total"] == len(good), res["rows"]
+    assert any("+(O, a) = a" in l["body"] for l in res["library"]), res["library"]
+
+    # a case left out must not prove anything
+    res = _run_rows([good[0]] + good[3:])
+    assert res["accepted"] == 0
+    assert "do not exactly cover constructors" in str(
+        [r.get("reason") for r in res["rows"]])
+
+    # a false statement must fail in the case that cannot be discharged
+    bad = [good[0].replace("+(O, a) = a", "+(O, a) = s(a)")] + good[1:]
+    res = _run_rows(bad)
+    assert res["accepted"] == 0
+    assert not res["library"]
+
+
+def test_induction_tags_do_not_shift_existing_numbers():
+    """Adding the block markers must leave every previously shown tag number
+    unchanged, or earlier runs become incomparable."""
+    from engine.gen_system import tag_map
+    for sub in ("EQ", "COMB", "RW"):
+        base = tag_map(sub)
+        ext = tag_map(sub, induction=True)
+        assert all(ext[n] == r for n, r in base.items()), sub
+    # induction is offered only where an inductive sort exists
+    assert "IND_OPEN" in tag_map("EQ", induction=True).values()
+    assert "IND_OPEN" not in tag_map("COMB", induction=True).values()
+    assert "IND_OPEN" not in tag_map("RW", induction=True).values()
