@@ -1,0 +1,698 @@
+{
+  "block_size": 25,
+  "per_run": [
+    {
+      "id": "COMB.control.s1",
+      "substrate": "COMB",
+      "arm": "control",
+      "k": null,
+      "seed": 1,
+      "rows": 326,
+      "accepted": 128,
+      "raw_rate": 0.393,
+      "cascade": 151,
+      "protocol": 0,
+      "logic_errors": 47,
+      "first_rejected_row": 54,
+      "logic_rate": 0.731
+    },
+    {
+      "id": "COMB.control.s2",
+      "substrate": "COMB",
+      "arm": "control",
+      "k": null,
+      "seed": 2,
+      "rows": 188,
+      "accepted": 131,
+      "raw_rate": 0.697,
+      "cascade": 11,
+      "protocol": 0,
+      "logic_errors": 46,
+      "first_rejected_row": 84,
+      "logic_rate": 0.74
+    },
+    {
+      "id": "COMB.perturbed.s1",
+      "substrate": "COMB",
+      "arm": "perturbed",
+      "k": null,
+      "seed": 1,
+      "rows": 206,
+      "accepted": 128,
+      "raw_rate": 0.621,
+      "cascade": 6,
+      "protocol": 0,
+      "logic_errors": 72,
+      "first_rejected_row": 16,
+      "logic_rate": 0.64
+    },
+    {
+      "id": "COMB.perturbed.s2",
+      "substrate": "COMB",
+      "arm": "perturbed",
+      "k": null,
+      "seed": 2,
+      "rows": 247,
+      "accepted": 120,
+      "raw_rate": 0.486,
+      "cascade": 63,
+      "protocol": 0,
+      "logic_errors": 64,
+      "first_rejected_row": 34,
+      "logic_rate": 0.652
+    },
+    {
+      "id": "EQ.control.k1.s1",
+      "substrate": "EQ",
+      "arm": "control",
+      "k": 1,
+      "seed": 1,
+      "rows": 214,
+      "accepted": 137,
+      "raw_rate": 0.64,
+      "cascade": 31,
+      "protocol": 0,
+      "logic_errors": 46,
+      "first_rejected_row": 32,
+      "logic_rate": 0.749
+    },
+    {
+      "id": "EQ.control.k1.s2",
+      "substrate": "EQ",
+      "arm": "control",
+      "k": 1,
+      "seed": 2,
+      "rows": 181,
+      "accepted": 89,
+      "raw_rate": 0.492,
+      "cascade": 40,
+      "protocol": 0,
+      "logic_errors": 52,
+      "first_rejected_row": 33,
+      "logic_rate": 0.631
+    },
+    {
+      "id": "EQ.perturbed.k2.s1",
+      "substrate": "EQ",
+      "arm": "perturbed",
+      "k": 2,
+      "seed": 1,
+      "rows": 185,
+      "accepted": 106,
+      "raw_rate": 0.573,
+      "cascade": 28,
+      "protocol": 0,
+      "logic_errors": 51,
+      "first_rejected_row": 34,
+      "logic_rate": 0.675
+    },
+    {
+      "id": "RW.control.s1",
+      "substrate": "RW",
+      "arm": "control",
+      "k": null,
+      "seed": 1,
+      "rows": 243,
+      "accepted": 160,
+      "raw_rate": 0.658,
+      "cascade": 35,
+      "protocol": 0,
+      "logic_errors": 48,
+      "first_rejected_row": 64,
+      "logic_rate": 0.769
+    },
+    {
+      "id": "RW.control.s2",
+      "substrate": "RW",
+      "arm": "control",
+      "k": null,
+      "seed": 2,
+      "rows": 222,
+      "accepted": 146,
+      "raw_rate": 0.658,
+      "cascade": 27,
+      "protocol": 0,
+      "logic_errors": 49,
+      "first_rejected_row": 64,
+      "logic_rate": 0.749
+    },
+    {
+      "id": "RW.perturbed.s1",
+      "substrate": "RW",
+      "arm": "perturbed",
+      "k": null,
+      "seed": 1,
+      "rows": 260,
+      "accepted": 183,
+      "raw_rate": 0.704,
+      "cascade": 35,
+      "protocol": 0,
+      "logic_errors": 42,
+      "first_rejected_row": 41,
+      "logic_rate": 0.813
+    },
+    {
+      "id": "RW.perturbed.s2",
+      "substrate": "RW",
+      "arm": "perturbed",
+      "k": null,
+      "seed": 2,
+      "rows": 201,
+      "accepted": 125,
+      "raw_rate": 0.622,
+      "cascade": 38,
+      "protocol": 0,
+      "logic_errors": 38,
+      "first_rejected_row": 43,
+      "logic_rate": 0.767
+    }
+  ],
+  "excluded_runs": [
+    {
+      "id": "EQ.perturbed.k2.s2",
+      "substrate": "EQ",
+      "arm": "perturbed",
+      "k": 2,
+      "seed": 2,
+      "rows": 251,
+      "accepted": 3,
+      "raw_rate": 0.012,
+      "cascade": 0,
+      "protocol": 239,
+      "logic_errors": 9,
+      "first_rejected_row": 2,
+      "logic_rate": 0.25,
+      "excluded_reason": "most rejections are protocol misreads (the row tag is not a rule of this substrate), so this run measures format comprehension, not reasoning"
+    }
+  ],
+  "curves": {
+    "COMB.control": [
+      {
+        "rows": "0-24",
+        "total": 50,
+        "accepted": 50,
+        "raw": 1.0,
+        "logic": 1.0,
+        "cascade": 0
+      },
+      {
+        "rows": "25-49",
+        "total": 50,
+        "accepted": 50,
+        "raw": 1.0,
+        "logic": 1.0,
+        "cascade": 0
+      },
+      {
+        "rows": "50-74",
+        "total": 50,
+        "accepted": 39,
+        "raw": 0.78,
+        "logic": 0.848,
+        "cascade": 4
+      },
+      {
+        "rows": "75-99",
+        "total": 50,
+        "accepted": 13,
+        "raw": 0.26,
+        "logic": 0.433,
+        "cascade": 20
+      },
+      {
+        "rows": "100-124",
+        "total": 50,
+        "accepted": 33,
+        "raw": 0.66,
+        "logic": 0.786,
+        "cascade": 8
+      },
+      {
+        "rows": "125-149",
+        "total": 50,
+        "accepted": 15,
+        "raw": 0.3,
+        "logic": 0.536,
+        "cascade": 22
+      },
+      {
+        "rows": "150-174",
+        "total": 50,
+        "accepted": 20,
+        "raw": 0.4,
+        "logic": 0.571,
+        "cascade": 15
+      },
+      {
+        "rows": "175-199",
+        "total": 38,
+        "accepted": 13,
+        "raw": 0.342,
+        "logic": 0.591,
+        "cascade": 16
+      },
+      {
+        "rows": "200-224",
+        "total": 25,
+        "accepted": 8,
+        "raw": 0.32,
+        "logic": 0.5,
+        "cascade": 9
+      },
+      {
+        "rows": "225-249",
+        "total": 25,
+        "accepted": 7,
+        "raw": 0.28,
+        "logic": 0.538,
+        "cascade": 12
+      },
+      {
+        "rows": "250-274",
+        "total": 25,
+        "accepted": 2,
+        "raw": 0.08,
+        "logic": 0.667,
+        "cascade": 22
+      },
+      {
+        "rows": "275-299",
+        "total": 25,
+        "accepted": 1,
+        "raw": 0.04,
+        "logic": 0.167,
+        "cascade": 19
+      },
+      {
+        "rows": "300-324",
+        "total": 25,
+        "accepted": 8,
+        "raw": 0.32,
+        "logic": 0.727,
+        "cascade": 14
+      },
+      {
+        "rows": "325-349",
+        "total": 1,
+        "accepted": 0,
+        "raw": 0.0,
+        "logic": null,
+        "cascade": 1
+      }
+    ],
+    "COMB.perturbed": [
+      {
+        "rows": "0-24",
+        "total": 50,
+        "accepted": 49,
+        "raw": 0.98,
+        "logic": 0.98,
+        "cascade": 0
+      },
+      {
+        "rows": "25-49",
+        "total": 50,
+        "accepted": 37,
+        "raw": 0.74,
+        "logic": 0.74,
+        "cascade": 0
+      },
+      {
+        "rows": "50-74",
+        "total": 50,
+        "accepted": 37,
+        "raw": 0.74,
+        "logic": 0.755,
+        "cascade": 1
+      },
+      {
+        "rows": "75-99",
+        "total": 50,
+        "accepted": 22,
+        "raw": 0.44,
+        "logic": 0.537,
+        "cascade": 9
+      },
+      {
+        "rows": "100-124",
+        "total": 50,
+        "accepted": 30,
+        "raw": 0.6,
+        "logic": 0.638,
+        "cascade": 3
+      },
+      {
+        "rows": "125-149",
+        "total": 50,
+        "accepted": 19,
+        "raw": 0.38,
+        "logic": 0.442,
+        "cascade": 7
+      },
+      {
+        "rows": "150-174",
+        "total": 50,
+        "accepted": 19,
+        "raw": 0.38,
+        "logic": 0.452,
+        "cascade": 8
+      },
+      {
+        "rows": "175-199",
+        "total": 50,
+        "accepted": 19,
+        "raw": 0.38,
+        "logic": 0.613,
+        "cascade": 19
+      },
+      {
+        "rows": "200-224",
+        "total": 31,
+        "accepted": 10,
+        "raw": 0.323,
+        "logic": 0.435,
+        "cascade": 8
+      },
+      {
+        "rows": "225-249",
+        "total": 22,
+        "accepted": 6,
+        "raw": 0.273,
+        "logic": 0.75,
+        "cascade": 14
+      }
+    ],
+    "EQ.control": [
+      {
+        "rows": "0-24",
+        "total": 50,
+        "accepted": 50,
+        "raw": 1.0,
+        "logic": 1.0,
+        "cascade": 0
+      },
+      {
+        "rows": "25-49",
+        "total": 50,
+        "accepted": 29,
+        "raw": 0.58,
+        "logic": 0.806,
+        "cascade": 14
+      },
+      {
+        "rows": "50-74",
+        "total": 50,
+        "accepted": 43,
+        "raw": 0.86,
+        "logic": 0.86,
+        "cascade": 0
+      },
+      {
+        "rows": "75-99",
+        "total": 50,
+        "accepted": 33,
+        "raw": 0.66,
+        "logic": 0.702,
+        "cascade": 3
+      },
+      {
+        "rows": "100-124",
+        "total": 50,
+        "accepted": 25,
+        "raw": 0.5,
+        "logic": 0.543,
+        "cascade": 4
+      },
+      {
+        "rows": "125-149",
+        "total": 50,
+        "accepted": 14,
+        "raw": 0.28,
+        "logic": 0.378,
+        "cascade": 13
+      },
+      {
+        "rows": "150-174",
+        "total": 50,
+        "accepted": 9,
+        "raw": 0.18,
+        "logic": 0.333,
+        "cascade": 23
+      },
+      {
+        "rows": "175-199",
+        "total": 31,
+        "accepted": 14,
+        "raw": 0.452,
+        "logic": 0.778,
+        "cascade": 13
+      },
+      {
+        "rows": "200-224",
+        "total": 14,
+        "accepted": 9,
+        "raw": 0.643,
+        "logic": 0.692,
+        "cascade": 1
+      }
+    ],
+    "EQ.perturbed": [
+      {
+        "rows": "0-24",
+        "total": 25,
+        "accepted": 25,
+        "raw": 1.0,
+        "logic": 1.0,
+        "cascade": 0
+      },
+      {
+        "rows": "25-49",
+        "total": 25,
+        "accepted": 21,
+        "raw": 0.84,
+        "logic": 0.84,
+        "cascade": 0
+      },
+      {
+        "rows": "50-74",
+        "total": 25,
+        "accepted": 12,
+        "raw": 0.48,
+        "logic": 0.48,
+        "cascade": 0
+      },
+      {
+        "rows": "75-99",
+        "total": 25,
+        "accepted": 12,
+        "raw": 0.48,
+        "logic": 0.75,
+        "cascade": 9
+      },
+      {
+        "rows": "100-124",
+        "total": 25,
+        "accepted": 23,
+        "raw": 0.92,
+        "logic": 1.0,
+        "cascade": 2
+      },
+      {
+        "rows": "125-149",
+        "total": 25,
+        "accepted": 6,
+        "raw": 0.24,
+        "logic": 0.4,
+        "cascade": 10
+      },
+      {
+        "rows": "150-174",
+        "total": 25,
+        "accepted": 7,
+        "raw": 0.28,
+        "logic": 0.28,
+        "cascade": 0
+      },
+      {
+        "rows": "175-199",
+        "total": 10,
+        "accepted": 0,
+        "raw": 0.0,
+        "logic": 0.0,
+        "cascade": 7
+      }
+    ],
+    "RW.control": [
+      {
+        "rows": "0-24",
+        "total": 50,
+        "accepted": 50,
+        "raw": 1.0,
+        "logic": 1.0,
+        "cascade": 0
+      },
+      {
+        "rows": "25-49",
+        "total": 50,
+        "accepted": 50,
+        "raw": 1.0,
+        "logic": 1.0,
+        "cascade": 0
+      },
+      {
+        "rows": "50-74",
+        "total": 50,
+        "accepted": 39,
+        "raw": 0.78,
+        "logic": 0.78,
+        "cascade": 0
+      },
+      {
+        "rows": "75-99",
+        "total": 50,
+        "accepted": 33,
+        "raw": 0.66,
+        "logic": 0.733,
+        "cascade": 5
+      },
+      {
+        "rows": "100-124",
+        "total": 50,
+        "accepted": 28,
+        "raw": 0.56,
+        "logic": 0.609,
+        "cascade": 4
+      },
+      {
+        "rows": "125-149",
+        "total": 50,
+        "accepted": 30,
+        "raw": 0.6,
+        "logic": 0.652,
+        "cascade": 4
+      },
+      {
+        "rows": "150-174",
+        "total": 50,
+        "accepted": 31,
+        "raw": 0.62,
+        "logic": 0.674,
+        "cascade": 4
+      },
+      {
+        "rows": "175-199",
+        "total": 50,
+        "accepted": 19,
+        "raw": 0.38,
+        "logic": 0.613,
+        "cascade": 19
+      },
+      {
+        "rows": "200-224",
+        "total": 47,
+        "accepted": 19,
+        "raw": 0.404,
+        "logic": 0.655,
+        "cascade": 18
+      },
+      {
+        "rows": "225-249",
+        "total": 18,
+        "accepted": 7,
+        "raw": 0.389,
+        "logic": 0.7,
+        "cascade": 8
+      }
+    ],
+    "RW.perturbed": [
+      {
+        "rows": "0-24",
+        "total": 50,
+        "accepted": 50,
+        "raw": 1.0,
+        "logic": 1.0,
+        "cascade": 0
+      },
+      {
+        "rows": "25-49",
+        "total": 50,
+        "accepted": 45,
+        "raw": 0.9,
+        "logic": 0.918,
+        "cascade": 1
+      },
+      {
+        "rows": "50-74",
+        "total": 50,
+        "accepted": 46,
+        "raw": 0.92,
+        "logic": 0.939,
+        "cascade": 1
+      },
+      {
+        "rows": "75-99",
+        "total": 50,
+        "accepted": 35,
+        "raw": 0.7,
+        "logic": 0.972,
+        "cascade": 14
+      },
+      {
+        "rows": "100-124",
+        "total": 50,
+        "accepted": 11,
+        "raw": 0.22,
+        "logic": 0.282,
+        "cascade": 11
+      },
+      {
+        "rows": "125-149",
+        "total": 50,
+        "accepted": 13,
+        "raw": 0.26,
+        "logic": 0.361,
+        "cascade": 14
+      },
+      {
+        "rows": "150-174",
+        "total": 50,
+        "accepted": 41,
+        "raw": 0.82,
+        "logic": 0.891,
+        "cascade": 4
+      },
+      {
+        "rows": "175-199",
+        "total": 50,
+        "accepted": 32,
+        "raw": 0.64,
+        "logic": 0.865,
+        "cascade": 13
+      },
+      {
+        "rows": "200-224",
+        "total": 26,
+        "accepted": 5,
+        "raw": 0.192,
+        "logic": 0.455,
+        "cascade": 15
+      },
+      {
+        "rows": "225-249",
+        "total": 25,
+        "accepted": 23,
+        "raw": 0.92,
+        "logic": 0.92,
+        "cascade": 0
+      },
+      {
+        "rows": "250-274",
+        "total": 10,
+        "accepted": 7,
+        "raw": 0.7,
+        "logic": 0.7,
+        "cascade": 0
+      }
+    ]
+  }
+}

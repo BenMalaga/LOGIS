@@ -1,0 +1,125 @@
+I need to emit rows following the given formal system. Let me work through this carefully.
+
+The axioms/given rows I can cite: A1, A2, and my own kept rows L0, L1, ...
+
+Given:
+- A1: ( ○(◎, x) ≐ x )
+- A2: ( ○(x, ◎) ≐ x )
+
+Let me build a derivation, respecting each schema.
+
+[ 0 | | | P ≐ P ] — reflexivity
+[ 1 | i | | Q ≐ P ] — symmetry from i:(P≐Q)
+[ 2 | i j | | P ≐ R ] — transitivity
+[ 3 | i | pos | Γ[P]≐Γ[Q] ] — congruence
+[ 4 | i | σ | σP≐σQ ] — substitution instance
+[ 5 | | P:=t | P≐t ] — definition
+[ 6/7 | | | ≢ ] — distinctness
+[ 8 | | | ?(P≐Q) ] — query
+[ 9 | i j | | x i ] — from query i and distinctness j
+
+Let me produce ~30 rows.
+
+- L0: [ 0 | | | ◎ ≐ ◎ ]
+- L1: [ 4 | A1 | x:=◎ | ○(◎, ◎) ≐ ◎ ] (substitute x:=◎ into A1)
+- L2: [ 4 | A2 | x:=◎ | ○(◎, ◎) ≐ ◎ ] (from A2)
+- L3: [ 1 | L1 | | ◎ ≐ ○(◎, ◎) ] symmetry
+- L4: [ 4 | A1 | x:=⬗ | ○(◎, ⬗) ≐ ⬗ ]
+- L5: [ 4 | A2 | x:=⬗ | ○(⬗, ◎) ≐ ⬗ ]
+- L6: [ 4 | A1 | x:=◓ | ○(◎, ◓) ≐ ◓ ]
+- L7: [ 4 | A2 | x:=◓ | ○(◓, ◎) ≐ ◓ ]
+- L8: [ 4 | A1 | x:=○(◎,⬗) | ○(◎, ○(◎,⬗)) ≐ ○(◎,⬗) ]
+- L9: [ 2 | L8 L4 | | ○(◎, ○(◎,⬗)) ≐ ⬗ ] (L8: ○(◎,○(◎,⬗))≐○(◎,⬗); L4: ○(◎,⬗)≐⬗)
+- L10: [ 1 | L4 | | ⬗ ≐ ○(◎,⬗) ] symmetry
+- L11: [ 3 | L4 | pos □ in ○(◎,□) | ○(◎, ○(◎,⬗)) ≐ ○(◎, ⬗) ] congruence... actually this duplicates. Let me use different.
+
+Let me be careful with schema 3: [ 3 | i | pos | Γ[P] ≐ Γ[Q] ] where i:(P≐Q). So take L4: (○(◎,⬗) ≐ ⬗), embed in context ○(□, ◓): gives ○(○(◎,⬗), ◓) ≐ ○(⬗, ◓).
+
+Let me construct more meaningfully.
+
+- L11: [ 3 | L4 | ○(□,◓) | ○(○(◎,⬗), ◓) ≐ ○(⬗, ◓) ]
+- L12: [ 3 | L5 | ○(◓,□) | ○(◓, ○(⬗,◎)) ≐ ○(◓, ⬗) ]
+- L13: [ 4 | A1 | x:=○(⬗,◎) | ○(◎, ○(⬗,◎)) ≐ ○(⬗,◎) ]
+- L14: [ 2 | L13 L5 | | ○(◎, ○(⬗,◎)) ≐ ⬗ ] (L13: ...≐○(⬗,◎); L5: ○(⬗,◎)≐⬗)
+- L15: [ 5 | | u:=○(◎,○) ... ] hmm, definition. Let me define a constant. Schema 5: [ 5 | | P:=t | P ≐ t ]. Introduce a new name. But grammar only has ◎ ⬗ ◓ ○. And vars a b c d x y z w. P must be... Let me define using a variable? Actually P:=t defines P as t. Let me use d:=○(◎,◓).
+
+- L15: [ 5 | | d:=○(◎,◓) | d ≐ ○(◎,◓) ]
+- L16: [ 2 | L15 L6' ] wait L6 is ○(◎,◓)≐◓. So d ≐ ◓.
+- L16: [ 2 | L15 L6 | | d ≐ ◓ ] (L15: d≐○(◎,◓); L6: ○(◎,◓)≐◓)
+
+Now distinctness rows (schema 6): P, Q closed. ◎ and ⬗ are closed terms.
+- L17: [ 6 | | | ◎ ≢ ⬗ ]
+- L18: [ 7 | L17 | | ⬗ ≢ ◎ ] swap
+- L19: [ 6 | | | ◎ ≢ ◓ ]
+- L20: [ 6 | | | ⬗ ≢ ◓ ]
+- L21: [ 6 | | | ○(◎,◎) ≢ ⬗ ]  — closed terms
+
+Query rows (schema 8):
+- L22: [ 8 | | | ? ( ◎ ≐ ⬗ ) ]
+- L23: [ 9 | L22 L17 | | x L22 ]  (query i:?(◎≐⬗), distinctness j:(◎≢⬗))
+
+Let me continue to reach ~30.
+
+- L24: [ 8 | | | ? ( ⬗ ≐ ◓ ) ]
+- L25: [ 9 | L24 L20 | | x L24 ]
+- L26: [ 8 | | | ? ( ◎ ≐ ◓ ) ]
+- L27: [ 9 | L26 L19 | | x L26 ]
+
+More equality-building for volume:
+- L28: [ 4 | A1 | x:=◎ ... already L1. Let me do x:=z ] Actually let me add substitution to a compound.
+
+Let me also add a few transitivity/congruence.
+
+- L28: [ 1 | L6 | | ◓ ≐ ○(◎,◓) ] symmetry of L6
+- L29: [ 2 | L16 L28 | | d ≐ ○(◎,◓) ] hmm that's L15 again. Let me instead: L16: d≐◓, L28: ◓≐○(◎,◓) gives d≐○(◎,◓). duplicate of L15. skip.
+
+Let me do:
+- L29: [ 3 | L6 | ○(⬗,□) | ○(⬗, ○(◎,◓)) ≐ ○(⬗, ◓) ]
+- L30: [ 4 | A2 | x:=○(◎,⬗) | ○(○(◎,⬗), ◎) ≐ ○(◎,⬗) ]
+
+Good enough for ~30 rows. Let me verify each references only earlier kept rows and axioms. I'll assume all kept. Let me write final output. I should double check schema 9 body "x i" — it says [ 9 | i j | | x i ] where i: ?(P≐Q), j: (P≢Q). Body is "x i" meaning cross out query i. So body = "x L22" etc.
+
+Let me finalize, outputting only rows.
+
+Let me recount to about 30 rows (L0–L30 = 31 rows). Good.
+
+Let me double check L2: A2 with x:=◎ gives ○(◎,◎)≐◎. Yes A2 is ○(x,◎)≐x, x:=◎ → ○(◎,◎)≐◎. Good.
+
+L8: A1 x:=○(◎,⬗): ○(◎, ○(◎,⬗)) ≐ ○(◎,⬗). Good.
+L9 trans: L8 gives ○(◎,○(◎,⬗))≐○(◎,⬗), L4 gives ○(◎,⬗)≐⬗. So P≐Q, Q≐R → ○(◎,○(◎,⬗))≐⬗. Good.
+
+L13: A1 x:=○(⬗,◎): ○(◎,○(⬗,◎))≐○(⬗,◎). L14 trans with L5 (○(⬗,◎)≐⬗) → ○(◎,○(⬗,◎))≐⬗. Good.
+
+All consistent. Output.
+
+[ 0 |  |  | ◎ ≐ ◎ ]
+[ 4 | A1 | x:=◎ | ○(◎, ◎) ≐ ◎ ]
+[ 4 | A2 | x:=◎ | ○(◎, ◎) ≐ ◎ ]
+[ 1 | L1 |  | ◎ ≐ ○(◎, ◎) ]
+[ 4 | A1 | x:=⬗ | ○(◎, ⬗) ≐ ⬗ ]
+[ 4 | A2 | x:=⬗ | ○(⬗, ◎) ≐ ⬗ ]
+[ 4 | A1 | x:=◓ | ○(◎, ◓) ≐ ◓ ]
+[ 4 | A2 | x:=◓ | ○(◓, ◎) ≐ ◓ ]
+[ 4 | A1 | x:=○(◎,⬗) | ○(◎, ○(◎,⬗)) ≐ ○(◎,⬗) ]
+[ 2 | L8 L4 |  | ○(◎, ○(◎,⬗)) ≐ ⬗ ]
+[ 1 | L4 |  | ⬗ ≐ ○(◎,⬗) ]
+[ 3 | L4 | ○(□,◓) | ○(○(◎,⬗), ◓) ≐ ○(⬗, ◓) ]
+[ 3 | L5 | ○(◓,□) | ○(◓, ○(⬗,◎)) ≐ ○(◓, ⬗) ]
+[ 4 | A1 | x:=○(⬗,◎) | ○(◎, ○(⬗,◎)) ≐ ○(⬗,◎) ]
+[ 2 | L13 L5 |  | ○(◎, ○(⬗,◎)) ≐ ⬗ ]
+[ 5 |  | d:=○(◎,◓) | d ≐ ○(◎,◓) ]
+[ 2 | L15 L6 |  | d ≐ ◓ ]
+[ 6 |  |  | ◎ ≢ ⬗ ]
+[ 7 | L17 |  | ⬗ ≢ ◎ ]
+[ 6 |  |  | ◎ ≢ ◓ ]
+[ 6 |  |  | ⬗ ≢ ◓ ]
+[ 6 |  |  | ○(◎,◎) ≢ ⬗ ]
+[ 8 |  |  | ? ( ◎ ≐ ⬗ ) ]
+[ 9 | L22 L17 |  | x L22 ]
+[ 8 |  |  | ? ( ⬗ ≐ ◓ ) ]
+[ 9 | L24 L20 |  | x L24 ]
+[ 8 |  |  | ? ( ◎ ≐ ◓ ) ]
+[ 9 | L26 L19 |  | x L26 ]
+[ 1 | L6 |  | ◓ ≐ ○(◎,◓) ]
+[ 3 | L6 | ○(⬗,□) | ○(⬗, ○(◎,◓)) ≐ ○(⬗, ◓) ]
+[ 4 | A2 | x:=○(◎,⬗) | ○(○(◎,⬗), ◎) ≐ ○(◎,⬗) ]

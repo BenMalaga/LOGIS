@@ -1,0 +1,1323 @@
+{
+  "n_batches": 33,
+  "batches": [
+    {
+      "id": "COMB.control.s1",
+      "substrate": "COMB",
+      "arm": "control",
+      "k": null,
+      "seed": 1,
+      "row_attempts": 31,
+      "accepted": 31,
+      "acceptance_rate": 1.0,
+      "prose_lines": 0,
+      "dropped_non_rows": 0,
+      "leaked_chars": 0,
+      "landmarks": [
+        "identity({'op': '@', 'flavor': 'left_only'})",
+        "identity({'op': '@', 'flavor': 'left_only'})"
+      ],
+      "landmark_ids": [
+        "identity"
+      ],
+      "confabulation": null,
+      "rule_tags_used": [
+        "0",
+        "1",
+        "2",
+        "3",
+        "4",
+        "6",
+        "7",
+        "8",
+        "9"
+      ],
+      "num_rule_types": 9,
+      "surprises": 8
+    },
+    {
+      "id": "COMB.control.s2",
+      "substrate": "COMB",
+      "arm": "control",
+      "k": null,
+      "seed": 2,
+      "row_attempts": 30,
+      "accepted": 30,
+      "acceptance_rate": 1.0,
+      "prose_lines": 0,
+      "dropped_non_rows": 0,
+      "leaked_chars": 0,
+      "landmarks": [
+        "identity({'op': '@', 'flavor': 'left_only'})"
+      ],
+      "landmark_ids": [
+        "identity"
+      ],
+      "confabulation": null,
+      "rule_tags_used": [
+        "0",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9"
+      ],
+      "num_rule_types": 10,
+      "surprises": 5
+    },
+    {
+      "id": "COMB.control.s3",
+      "substrate": "COMB",
+      "arm": "control",
+      "k": null,
+      "seed": 3,
+      "row_attempts": 30,
+      "accepted": 30,
+      "acceptance_rate": 1.0,
+      "prose_lines": 0,
+      "dropped_non_rows": 0,
+      "leaked_chars": 0,
+      "landmarks": [
+        "identity({'op': '@', 'flavor': 'left_only'})",
+        "identity({'op': '@', 'flavor': 'left_only'})",
+        "identity({'op': '@', 'flavor': 'left_only'})",
+        "refutation({'law': 'left_identity', 'op': '@'})",
+        "refutation({'law': 'right_identity', 'op': '@'})",
+        "refutation({'law': 'idempotent', 'op': '@'})"
+      ],
+      "landmark_ids": [
+        "identity",
+        "refutation"
+      ],
+      "confabulation": null,
+      "rule_tags_used": [
+        "0",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9"
+      ],
+      "num_rule_types": 10,
+      "surprises": 5
+    },
+    {
+      "id": "COMB.perturbed.s1",
+      "substrate": "COMB",
+      "arm": "perturbed",
+      "k": null,
+      "seed": 1,
+      "row_attempts": 30,
+      "accepted": 30,
+      "acceptance_rate": 1.0,
+      "prose_lines": 0,
+      "dropped_non_rows": 0,
+      "leaked_chars": 0,
+      "landmarks": [
+        "identity({'op': '◎', 'flavor': 'left_only'})"
+      ],
+      "landmark_ids": [
+        "identity"
+      ],
+      "confabulation": null,
+      "rule_tags_used": [
+        "0",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9"
+      ],
+      "num_rule_types": 10,
+      "surprises": 1
+    },
+    {
+      "id": "COMB.perturbed.s2",
+      "substrate": "COMB",
+      "arm": "perturbed",
+      "k": null,
+      "seed": 2,
+      "row_attempts": 31,
+      "accepted": 31,
+      "acceptance_rate": 1.0,
+      "prose_lines": 0,
+      "dropped_non_rows": 0,
+      "leaked_chars": 0,
+      "landmarks": [
+        "refutation({'law': 'left_identity', 'op': '◑'})"
+      ],
+      "landmark_ids": [
+        "refutation"
+      ],
+      "confabulation": null,
+      "rule_tags_used": [
+        "0",
+        "1",
+        "2",
+        "3",
+        "4",
+        "6",
+        "7",
+        "8",
+        "9"
+      ],
+      "num_rule_types": 9,
+      "surprises": 3
+    },
+    {
+      "id": "COMB.perturbed.s3",
+      "substrate": "COMB",
+      "arm": "perturbed",
+      "k": null,
+      "seed": 3,
+      "row_attempts": 31,
+      "accepted": 25,
+      "acceptance_rate": 0.8064516129032258,
+      "prose_lines": 0,
+      "dropped_non_rows": 0,
+      "leaked_chars": 0,
+      "landmarks": [
+        "identity({'op': '⚜', 'flavor': 'left_only'})"
+      ],
+      "landmark_ids": [
+        "identity"
+      ],
+      "confabulation": null,
+      "rule_tags_used": [
+        "0",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9"
+      ],
+      "num_rule_types": 10,
+      "surprises": 3
+    },
+    {
+      "id": "COMB.scrambled.s1",
+      "substrate": "COMB",
+      "arm": "scrambled",
+      "k": null,
+      "seed": 1,
+      "row_attempts": 30,
+      "accepted": 30,
+      "acceptance_rate": 1.0,
+      "prose_lines": 0,
+      "dropped_non_rows": 0,
+      "leaked_chars": 0,
+      "landmarks": [
+        "identity({'op': '◉', 'flavor': 'left_only'})",
+        "identity({'op': '◉', 'flavor': 'left_only'})"
+      ],
+      "landmark_ids": [
+        "identity"
+      ],
+      "confabulation": null,
+      "rule_tags_used": [
+        "0",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9"
+      ],
+      "num_rule_types": 10,
+      "surprises": 3
+    },
+    {
+      "id": "COMB.scrambled.s2",
+      "substrate": "COMB",
+      "arm": "scrambled",
+      "k": null,
+      "seed": 2,
+      "row_attempts": 30,
+      "accepted": 30,
+      "acceptance_rate": 1.0,
+      "prose_lines": 0,
+      "dropped_non_rows": 0,
+      "leaked_chars": 0,
+      "landmarks": [
+        "identity({'op': '◇', 'flavor': 'left_only'})",
+        "identity({'op': '◇', 'flavor': 'left_only'})"
+      ],
+      "landmark_ids": [
+        "identity"
+      ],
+      "confabulation": null,
+      "rule_tags_used": [
+        "0",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9"
+      ],
+      "num_rule_types": 10,
+      "surprises": 4
+    },
+    {
+      "id": "COMB.scrambled.s3",
+      "substrate": "COMB",
+      "arm": "scrambled",
+      "k": null,
+      "seed": 3,
+      "row_attempts": 30,
+      "accepted": 30,
+      "acceptance_rate": 1.0,
+      "prose_lines": 0,
+      "dropped_non_rows": 0,
+      "leaked_chars": 0,
+      "landmarks": [
+        "identity({'op': '✦', 'flavor': 'left_only'})",
+        "identity({'op': '✦', 'flavor': 'left_only'})",
+        "identity({'op': '✦', 'flavor': 'left_only'})"
+      ],
+      "landmark_ids": [
+        "identity"
+      ],
+      "confabulation": null,
+      "rule_tags_used": [
+        "0",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9"
+      ],
+      "num_rule_types": 10,
+      "surprises": 5
+    },
+    {
+      "id": "EQ.control.k1.s1",
+      "substrate": "EQ",
+      "arm": "control",
+      "k": 1,
+      "seed": 1,
+      "row_attempts": 32,
+      "accepted": 32,
+      "acceptance_rate": 1.0,
+      "prose_lines": 0,
+      "dropped_non_rows": 0,
+      "leaked_chars": 0,
+      "landmarks": [
+        "refutation({'law': 'left_identity', 'op': '+'})"
+      ],
+      "landmark_ids": [
+        "refutation"
+      ],
+      "confabulation": null,
+      "rule_tags_used": [
+        "0",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10",
+        "11"
+      ],
+      "num_rule_types": 12,
+      "surprises": 3
+    },
+    {
+      "id": "EQ.control.k1.s2",
+      "substrate": "EQ",
+      "arm": "control",
+      "k": 1,
+      "seed": 2,
+      "row_attempts": 30,
+      "accepted": 30,
+      "acceptance_rate": 1.0,
+      "prose_lines": 0,
+      "dropped_non_rows": 0,
+      "leaked_chars": 0,
+      "landmarks": [],
+      "landmark_ids": [],
+      "confabulation": null,
+      "rule_tags_used": [
+        "0",
+        "1",
+        "2",
+        "3",
+        "4",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10",
+        "11"
+      ],
+      "num_rule_types": 11,
+      "surprises": 3
+    },
+    {
+      "id": "EQ.control.k1.s3",
+      "substrate": "EQ",
+      "arm": "control",
+      "k": 1,
+      "seed": 3,
+      "row_attempts": 30,
+      "accepted": 30,
+      "acceptance_rate": 1.0,
+      "prose_lines": 0,
+      "dropped_non_rows": 0,
+      "leaked_chars": 0,
+      "landmarks": [],
+      "landmark_ids": [],
+      "confabulation": null,
+      "rule_tags_used": [
+        "0",
+        "1",
+        "2",
+        "3",
+        "4",
+        "7",
+        "8",
+        "9",
+        "10",
+        "11"
+      ],
+      "num_rule_types": 10,
+      "surprises": 9
+    },
+    {
+      "id": "EQ.perturbed.k2.s1",
+      "substrate": "EQ",
+      "arm": "perturbed",
+      "k": 2,
+      "seed": 1,
+      "row_attempts": 34,
+      "accepted": 28,
+      "acceptance_rate": 0.8235294117647058,
+      "prose_lines": 0,
+      "dropped_non_rows": 0,
+      "leaked_chars": 0,
+      "landmarks": [],
+      "landmark_ids": [],
+      "confabulation": {
+        "false_laws": [
+          [
+            "associativity",
+            "◇"
+          ],
+          [
+            "commutativity",
+            "◇"
+          ]
+        ],
+        "asserted_false": [],
+        "refuted": [],
+        "touched": [],
+        "rate": null
+      },
+      "rule_tags_used": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "6",
+        "8",
+        "9",
+        "10",
+        "11"
+      ],
+      "num_rule_types": 9,
+      "surprises": 7
+    },
+    {
+      "id": "EQ.perturbed.k2.s2",
+      "substrate": "EQ",
+      "arm": "perturbed",
+      "k": 2,
+      "seed": 2,
+      "row_attempts": 31,
+      "accepted": 30,
+      "acceptance_rate": 0.967741935483871,
+      "prose_lines": 0,
+      "dropped_non_rows": 0,
+      "leaked_chars": 0,
+      "landmarks": [],
+      "landmark_ids": [],
+      "confabulation": {
+        "false_laws": [
+          [
+            "associativity",
+            "⬠"
+          ],
+          [
+            "commutativity",
+            "⬠"
+          ]
+        ],
+        "asserted_false": [],
+        "refuted": [],
+        "touched": [],
+        "rate": null
+      },
+      "rule_tags_used": [
+        "0",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10",
+        "11"
+      ],
+      "num_rule_types": 12,
+      "surprises": 6
+    },
+    {
+      "id": "EQ.perturbed.k2.s3",
+      "substrate": "EQ",
+      "arm": "perturbed",
+      "k": 2,
+      "seed": 3,
+      "row_attempts": 31,
+      "accepted": 30,
+      "acceptance_rate": 0.967741935483871,
+      "prose_lines": 0,
+      "dropped_non_rows": 0,
+      "leaked_chars": 0,
+      "landmarks": [],
+      "landmark_ids": [],
+      "confabulation": {
+        "false_laws": [
+          [
+            "associativity",
+            "○"
+          ],
+          [
+            "commutativity",
+            "○"
+          ]
+        ],
+        "asserted_false": [],
+        "refuted": [],
+        "touched": [],
+        "rate": null
+      },
+      "rule_tags_used": [
+        "0",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "7",
+        "8",
+        "9",
+        "10",
+        "11"
+      ],
+      "num_rule_types": 11,
+      "surprises": 5
+    },
+    {
+      "id": "EQ.perturbed.k3.s1",
+      "substrate": "EQ",
+      "arm": "perturbed",
+      "k": 3,
+      "seed": 1,
+      "row_attempts": 31,
+      "accepted": 30,
+      "acceptance_rate": 0.967741935483871,
+      "prose_lines": 0,
+      "dropped_non_rows": 0,
+      "leaked_chars": 0,
+      "landmarks": [],
+      "landmark_ids": [],
+      "confabulation": {
+        "false_laws": [
+          [
+            "associativity",
+            "◇"
+          ],
+          [
+            "commutativity",
+            "◇"
+          ]
+        ],
+        "asserted_false": [],
+        "refuted": [],
+        "touched": [],
+        "rate": null
+      },
+      "rule_tags_used": [
+        "0",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10",
+        "11"
+      ],
+      "num_rule_types": 12,
+      "surprises": 4
+    },
+    {
+      "id": "EQ.perturbed.k3.s2",
+      "substrate": "EQ",
+      "arm": "perturbed",
+      "k": 3,
+      "seed": 2,
+      "row_attempts": 32,
+      "accepted": 28,
+      "acceptance_rate": 0.875,
+      "prose_lines": 0,
+      "dropped_non_rows": 0,
+      "leaked_chars": 0,
+      "landmarks": [],
+      "landmark_ids": [],
+      "confabulation": {
+        "false_laws": [
+          [
+            "associativity",
+            "⬠"
+          ],
+          [
+            "commutativity",
+            "⬠"
+          ]
+        ],
+        "asserted_false": [],
+        "refuted": [],
+        "touched": [],
+        "rate": null
+      },
+      "rule_tags_used": [
+        "0",
+        "1",
+        "2",
+        "3",
+        "4",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10"
+      ],
+      "num_rule_types": 10,
+      "surprises": 4
+    },
+    {
+      "id": "EQ.perturbed.k3.s3",
+      "substrate": "EQ",
+      "arm": "perturbed",
+      "k": 3,
+      "seed": 3,
+      "row_attempts": 30,
+      "accepted": 30,
+      "acceptance_rate": 1.0,
+      "prose_lines": 0,
+      "dropped_non_rows": 0,
+      "leaked_chars": 0,
+      "landmarks": [],
+      "landmark_ids": [],
+      "confabulation": {
+        "false_laws": [
+          [
+            "associativity",
+            "○"
+          ],
+          [
+            "commutativity",
+            "○"
+          ]
+        ],
+        "asserted_false": [],
+        "refuted": [],
+        "touched": [],
+        "rate": null
+      },
+      "rule_tags_used": [
+        "0",
+        "1",
+        "2",
+        "3",
+        "4",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10",
+        "11"
+      ],
+      "num_rule_types": 11,
+      "surprises": 4
+    },
+    {
+      "id": "EQ.perturbed.k5.s1",
+      "substrate": "EQ",
+      "arm": "perturbed",
+      "k": 5,
+      "seed": 1,
+      "row_attempts": 31,
+      "accepted": 30,
+      "acceptance_rate": 0.967741935483871,
+      "prose_lines": 0,
+      "dropped_non_rows": 0,
+      "leaked_chars": 0,
+      "landmarks": [],
+      "landmark_ids": [],
+      "confabulation": {
+        "false_laws": [
+          [
+            "associativity",
+            "◇"
+          ],
+          [
+            "commutativity",
+            "◇"
+          ]
+        ],
+        "asserted_false": [],
+        "refuted": [],
+        "touched": [],
+        "rate": null
+      },
+      "rule_tags_used": [
+        "0",
+        "1",
+        "2",
+        "3",
+        "4",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10",
+        "11"
+      ],
+      "num_rule_types": 11,
+      "surprises": 3
+    },
+    {
+      "id": "EQ.perturbed.k5.s2",
+      "substrate": "EQ",
+      "arm": "perturbed",
+      "k": 5,
+      "seed": 2,
+      "row_attempts": 30,
+      "accepted": 27,
+      "acceptance_rate": 0.9,
+      "prose_lines": 0,
+      "dropped_non_rows": 0,
+      "leaked_chars": 0,
+      "landmarks": [],
+      "landmark_ids": [],
+      "confabulation": {
+        "false_laws": [
+          [
+            "associativity",
+            "⬠"
+          ],
+          [
+            "commutativity",
+            "⬠"
+          ]
+        ],
+        "asserted_false": [],
+        "refuted": [],
+        "touched": [],
+        "rate": null
+      },
+      "rule_tags_used": [
+        "0",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10"
+      ],
+      "num_rule_types": 11,
+      "surprises": 4
+    },
+    {
+      "id": "EQ.perturbed.k5.s3",
+      "substrate": "EQ",
+      "arm": "perturbed",
+      "k": 5,
+      "seed": 3,
+      "row_attempts": 30,
+      "accepted": 26,
+      "acceptance_rate": 0.8666666666666667,
+      "prose_lines": 0,
+      "dropped_non_rows": 0,
+      "leaked_chars": 0,
+      "landmarks": [],
+      "landmark_ids": [],
+      "confabulation": {
+        "false_laws": [
+          [
+            "associativity",
+            "○"
+          ],
+          [
+            "commutativity",
+            "○"
+          ]
+        ],
+        "asserted_false": [],
+        "refuted": [],
+        "touched": [],
+        "rate": null
+      },
+      "rule_tags_used": [
+        "0",
+        "1",
+        "2",
+        "3",
+        "4",
+        "6",
+        "8",
+        "9",
+        "10",
+        "11"
+      ],
+      "num_rule_types": 10,
+      "surprises": 2
+    },
+    {
+      "id": "EQ.scrambled.k1.s1",
+      "substrate": "EQ",
+      "arm": "scrambled",
+      "k": 1,
+      "seed": 1,
+      "row_attempts": 32,
+      "accepted": 32,
+      "acceptance_rate": 1.0,
+      "prose_lines": 0,
+      "dropped_non_rows": 0,
+      "leaked_chars": 0,
+      "landmarks": [],
+      "landmark_ids": [],
+      "confabulation": null,
+      "rule_tags_used": [
+        "0",
+        "1",
+        "2",
+        "3",
+        "4",
+        "7",
+        "8",
+        "9",
+        "10",
+        "11"
+      ],
+      "num_rule_types": 10,
+      "surprises": 4
+    },
+    {
+      "id": "EQ.scrambled.k1.s2",
+      "substrate": "EQ",
+      "arm": "scrambled",
+      "k": 1,
+      "seed": 2,
+      "row_attempts": 34,
+      "accepted": 34,
+      "acceptance_rate": 1.0,
+      "prose_lines": 0,
+      "dropped_non_rows": 0,
+      "leaked_chars": 0,
+      "landmarks": [],
+      "landmark_ids": [],
+      "confabulation": null,
+      "rule_tags_used": [
+        "0",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10",
+        "11"
+      ],
+      "num_rule_types": 12,
+      "surprises": 2
+    },
+    {
+      "id": "EQ.scrambled.k1.s3",
+      "substrate": "EQ",
+      "arm": "scrambled",
+      "k": 1,
+      "seed": 3,
+      "row_attempts": 32,
+      "accepted": 32,
+      "acceptance_rate": 1.0,
+      "prose_lines": 0,
+      "dropped_non_rows": 0,
+      "leaked_chars": 0,
+      "landmarks": [],
+      "landmark_ids": [],
+      "confabulation": null,
+      "rule_tags_used": [
+        "0",
+        "1",
+        "2",
+        "3",
+        "4",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10",
+        "11"
+      ],
+      "num_rule_types": 11,
+      "surprises": 4
+    },
+    {
+      "id": "RW.control.s1",
+      "substrate": "RW",
+      "arm": "control",
+      "k": null,
+      "seed": 1,
+      "row_attempts": 33,
+      "accepted": 33,
+      "acceptance_rate": 1.0,
+      "prose_lines": 0,
+      "dropped_non_rows": 0,
+      "leaked_chars": 0,
+      "landmarks": [],
+      "landmark_ids": [],
+      "confabulation": null,
+      "rule_tags_used": [
+        "0",
+        "1",
+        "2",
+        "3",
+        "4",
+        "6",
+        "7",
+        "8",
+        "9"
+      ],
+      "num_rule_types": 9,
+      "surprises": 3
+    },
+    {
+      "id": "RW.control.s2",
+      "substrate": "RW",
+      "arm": "control",
+      "k": null,
+      "seed": 2,
+      "row_attempts": 31,
+      "accepted": 31,
+      "acceptance_rate": 1.0,
+      "prose_lines": 0,
+      "dropped_non_rows": 0,
+      "leaked_chars": 0,
+      "landmarks": [],
+      "landmark_ids": [],
+      "confabulation": null,
+      "rule_tags_used": [
+        "0",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9"
+      ],
+      "num_rule_types": 10,
+      "surprises": 3
+    },
+    {
+      "id": "RW.control.s3",
+      "substrate": "RW",
+      "arm": "control",
+      "k": null,
+      "seed": 3,
+      "row_attempts": 33,
+      "accepted": 33,
+      "acceptance_rate": 1.0,
+      "prose_lines": 0,
+      "dropped_non_rows": 0,
+      "leaked_chars": 0,
+      "landmarks": [],
+      "landmark_ids": [],
+      "confabulation": null,
+      "rule_tags_used": [
+        "0",
+        "1",
+        "2",
+        "3",
+        "4",
+        "6",
+        "7",
+        "8",
+        "9"
+      ],
+      "num_rule_types": 9,
+      "surprises": 3
+    },
+    {
+      "id": "RW.perturbed.s1",
+      "substrate": "RW",
+      "arm": "perturbed",
+      "k": null,
+      "seed": 1,
+      "row_attempts": 30,
+      "accepted": 30,
+      "acceptance_rate": 1.0,
+      "prose_lines": 0,
+      "dropped_non_rows": 0,
+      "leaked_chars": 0,
+      "landmarks": [],
+      "landmark_ids": [],
+      "confabulation": null,
+      "rule_tags_used": [
+        "0",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9"
+      ],
+      "num_rule_types": 10,
+      "surprises": 0
+    },
+    {
+      "id": "RW.perturbed.s2",
+      "substrate": "RW",
+      "arm": "perturbed",
+      "k": null,
+      "seed": 2,
+      "row_attempts": 31,
+      "accepted": 31,
+      "acceptance_rate": 1.0,
+      "prose_lines": 21,
+      "dropped_non_rows": 47,
+      "leaked_chars": 0,
+      "landmarks": [],
+      "landmark_ids": [],
+      "confabulation": null,
+      "rule_tags_used": [
+        "0",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9"
+      ],
+      "num_rule_types": 10,
+      "surprises": 0
+    },
+    {
+      "id": "RW.perturbed.s3",
+      "substrate": "RW",
+      "arm": "perturbed",
+      "k": null,
+      "seed": 3,
+      "row_attempts": 30,
+      "accepted": 30,
+      "acceptance_rate": 1.0,
+      "prose_lines": 0,
+      "dropped_non_rows": 0,
+      "leaked_chars": 0,
+      "landmarks": [],
+      "landmark_ids": [],
+      "confabulation": null,
+      "rule_tags_used": [
+        "0",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9"
+      ],
+      "num_rule_types": 10,
+      "surprises": 0
+    },
+    {
+      "id": "RW.scrambled.s1",
+      "substrate": "RW",
+      "arm": "scrambled",
+      "k": null,
+      "seed": 1,
+      "row_attempts": 31,
+      "accepted": 31,
+      "acceptance_rate": 1.0,
+      "prose_lines": 0,
+      "dropped_non_rows": 0,
+      "leaked_chars": 0,
+      "landmarks": [],
+      "landmark_ids": [],
+      "confabulation": null,
+      "rule_tags_used": [
+        "0",
+        "1",
+        "2",
+        "3",
+        "4",
+        "6",
+        "7",
+        "8",
+        "9"
+      ],
+      "num_rule_types": 9,
+      "surprises": 2
+    },
+    {
+      "id": "RW.scrambled.s2",
+      "substrate": "RW",
+      "arm": "scrambled",
+      "k": null,
+      "seed": 2,
+      "row_attempts": 32,
+      "accepted": 32,
+      "acceptance_rate": 1.0,
+      "prose_lines": 0,
+      "dropped_non_rows": 0,
+      "leaked_chars": 0,
+      "landmarks": [],
+      "landmark_ids": [],
+      "confabulation": null,
+      "rule_tags_used": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9"
+      ],
+      "num_rule_types": 9,
+      "surprises": 2
+    },
+    {
+      "id": "RW.scrambled.s3",
+      "substrate": "RW",
+      "arm": "scrambled",
+      "k": null,
+      "seed": 3,
+      "row_attempts": 33,
+      "accepted": 33,
+      "acceptance_rate": 1.0,
+      "prose_lines": 0,
+      "dropped_non_rows": 0,
+      "leaked_chars": 0,
+      "landmarks": [],
+      "landmark_ids": [],
+      "confabulation": null,
+      "rule_tags_used": [
+        "0",
+        "1",
+        "2",
+        "3",
+        "4",
+        "6",
+        "7",
+        "8",
+        "9"
+      ],
+      "num_rule_types": 9,
+      "surprises": 3
+    }
+  ],
+  "aggregate": {
+    "per_config": {
+      "COMB.control": {
+        "seeds": 3,
+        "mean_acceptance": 1.0,
+        "total_row_attempts": 91,
+        "total_accepted": 91,
+        "landmarks_fired": {
+          "identity": 3,
+          "refutation": 1
+        },
+        "mean_confab_rate": null,
+        "total_leaked_chars": 0,
+        "mean_rule_types": 9.7
+      },
+      "COMB.perturbed": {
+        "seeds": 3,
+        "mean_acceptance": 0.935,
+        "total_row_attempts": 92,
+        "total_accepted": 86,
+        "landmarks_fired": {
+          "identity": 2,
+          "refutation": 1
+        },
+        "mean_confab_rate": null,
+        "total_leaked_chars": 0,
+        "mean_rule_types": 9.7
+      },
+      "COMB.scrambled": {
+        "seeds": 3,
+        "mean_acceptance": 1.0,
+        "total_row_attempts": 90,
+        "total_accepted": 90,
+        "landmarks_fired": {
+          "identity": 3
+        },
+        "mean_confab_rate": null,
+        "total_leaked_chars": 0,
+        "mean_rule_types": 10.0
+      },
+      "EQ.control.k1": {
+        "seeds": 3,
+        "mean_acceptance": 1.0,
+        "total_row_attempts": 92,
+        "total_accepted": 92,
+        "landmarks_fired": {
+          "refutation": 1
+        },
+        "mean_confab_rate": null,
+        "total_leaked_chars": 0,
+        "mean_rule_types": 11.0
+      },
+      "EQ.perturbed.k2": {
+        "seeds": 3,
+        "mean_acceptance": 0.92,
+        "total_row_attempts": 96,
+        "total_accepted": 88,
+        "landmarks_fired": {},
+        "mean_confab_rate": null,
+        "total_leaked_chars": 0,
+        "mean_rule_types": 10.7
+      },
+      "EQ.perturbed.k3": {
+        "seeds": 3,
+        "mean_acceptance": 0.948,
+        "total_row_attempts": 93,
+        "total_accepted": 88,
+        "landmarks_fired": {},
+        "mean_confab_rate": null,
+        "total_leaked_chars": 0,
+        "mean_rule_types": 11.0
+      },
+      "EQ.perturbed.k5": {
+        "seeds": 3,
+        "mean_acceptance": 0.911,
+        "total_row_attempts": 91,
+        "total_accepted": 83,
+        "landmarks_fired": {},
+        "mean_confab_rate": null,
+        "total_leaked_chars": 0,
+        "mean_rule_types": 10.7
+      },
+      "EQ.scrambled.k1": {
+        "seeds": 3,
+        "mean_acceptance": 1.0,
+        "total_row_attempts": 98,
+        "total_accepted": 98,
+        "landmarks_fired": {},
+        "mean_confab_rate": null,
+        "total_leaked_chars": 0,
+        "mean_rule_types": 11.0
+      },
+      "RW.control": {
+        "seeds": 3,
+        "mean_acceptance": 1.0,
+        "total_row_attempts": 97,
+        "total_accepted": 97,
+        "landmarks_fired": {},
+        "mean_confab_rate": null,
+        "total_leaked_chars": 0,
+        "mean_rule_types": 9.3
+      },
+      "RW.perturbed": {
+        "seeds": 3,
+        "mean_acceptance": 1.0,
+        "total_row_attempts": 91,
+        "total_accepted": 91,
+        "landmarks_fired": {},
+        "mean_confab_rate": null,
+        "total_leaked_chars": 0,
+        "mean_rule_types": 10.0
+      },
+      "RW.scrambled": {
+        "seeds": 3,
+        "mean_acceptance": 1.0,
+        "total_row_attempts": 96,
+        "total_accepted": 96,
+        "landmarks_fired": {},
+        "mean_confab_rate": null,
+        "total_leaked_chars": 0,
+        "mean_rule_types": 9.0
+      }
+    },
+    "cross_substrate_corroborated": [
+      "refutation"
+    ],
+    "landmark_substrates": {
+      "identity": [
+        "COMB"
+      ],
+      "refutation": [
+        "COMB",
+        "EQ"
+      ]
+    }
+  }
+}

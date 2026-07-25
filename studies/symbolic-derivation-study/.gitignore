@@ -1,0 +1,5 @@
+__pycache__/
+*.pyc
+study/batches/*.rows
+study/batches_depth/*.rows
+study/batches_forced/*.rows

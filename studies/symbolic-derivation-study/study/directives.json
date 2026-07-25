@@ -1,0 +1,266 @@
+[
+{
+"id": "EQ.control.k1.s1",
+"substrate": "EQ",
+"arm": "control",
+"k": 1,
+"seed": 1,
+"directive": "SYMBOLS: O s + *   = #   vars: a b c d x y z w\nGRAMMAR: t := v | O | s(t) | +(t, t) | *(t, t)\nROWS: every row you emit has the shape [ tag | refs | aux | body ]\nSCHEMAS (each is a row shape; i, j are earlier row indices):\n  [ 0 |  |  | P = P ]\n  [ 1 | i |  | Q = P ]      i: ( P = Q )\n  [ 2 | i j |  | P = R ]      i: ( P = Q )  j: ( Q = R )\n  [ 3 | i | pos | Γ[P] = Γ[Q] ]      i: ( P = Q );  pos marks the changed spot with □\n  [ 4 | i | σ | σP = σQ ]      i: ( P = Q );  σ is like a:=t\n  [ 5 |  | P:=t | P = t ]\n  [ 6 |  |  | P # Q ]      P, Q closed\n  [ 7 |  |  | P # Q ]      P, Q with distinct heads\n  [ 8 | i |  | h[P] # h[Q] ]      i: ( P # Q );  same h on both\n  [ 9 | i |  | Q # P ]      i: ( P # Q )\n  [ 10 |  |  | ? ( P = Q ) ]\n  [ 11 | i j |  | x i ]      i: ? ( P = Q )  j: ( P # Q )\nGIVEN:\n  A1 : ( +(a, O) = a )\n  A2 : ( +(a, s(b)) = s(+(a, b)) )\n  A3 : ( *(a, O) = O )\n  A4 : ( *(a, s(b)) = +(*(a, b), a) )\nTASK: Emit bracketed rows. Each row must fit the grammar and a schema below. The rows you emit are indexed L0, L1, L2, ... in the order you emit them. Each row is checked and marked 1 (kept) or 0 (dropped); you may cite by index any earlier row that was kept, and the given rows A1, A2, and so on. Keep emitting rows."
+},
+{
+"id": "EQ.control.k1.s2",
+"substrate": "EQ",
+"arm": "control",
+"k": 1,
+"seed": 2,
+"directive": "SYMBOLS: O s + *   = #   vars: a b c d x y z w\nGRAMMAR: t := v | O | s(t) | +(t, t) | *(t, t)\nROWS: every row you emit has the shape [ tag | refs | aux | body ]\nSCHEMAS (each is a row shape; i, j are earlier row indices):\n  [ 0 |  |  | P = P ]\n  [ 1 | i |  | Q = P ]      i: ( P = Q )\n  [ 2 | i j |  | P = R ]      i: ( P = Q )  j: ( Q = R )\n  [ 3 | i | pos | Γ[P] = Γ[Q] ]      i: ( P = Q );  pos marks the changed spot with □\n  [ 4 | i | σ | σP = σQ ]      i: ( P = Q );  σ is like a:=t\n  [ 5 |  | P:=t | P = t ]\n  [ 6 |  |  | P # Q ]      P, Q closed\n  [ 7 |  |  | P # Q ]      P, Q with distinct heads\n  [ 8 | i |  | h[P] # h[Q] ]      i: ( P # Q );  same h on both\n  [ 9 | i |  | Q # P ]      i: ( P # Q )\n  [ 10 |  |  | ? ( P = Q ) ]\n  [ 11 | i j |  | x i ]      i: ? ( P = Q )  j: ( P # Q )\nGIVEN:\n  A1 : ( +(a, O) = a )\n  A2 : ( +(a, s(b)) = s(+(a, b)) )\n  A3 : ( *(a, O) = O )\n  A4 : ( *(a, s(b)) = +(*(a, b), a) )\nTASK: Emit bracketed rows. Each row must fit the grammar and a schema below. The rows you emit are indexed L0, L1, L2, ... in the order you emit them. Each row is checked and marked 1 (kept) or 0 (dropped); you may cite by index any earlier row that was kept, and the given rows A1, A2, and so on. Keep emitting rows."
+},
+{
+"id": "EQ.control.k1.s3",
+"substrate": "EQ",
+"arm": "control",
+"k": 1,
+"seed": 3,
+"directive": "SYMBOLS: O s + *   = #   vars: a b c d x y z w\nGRAMMAR: t := v | O | s(t) | +(t, t) | *(t, t)\nROWS: every row you emit has the shape [ tag | refs | aux | body ]\nSCHEMAS (each is a row shape; i, j are earlier row indices):\n  [ 0 |  |  | P = P ]\n  [ 1 | i |  | Q = P ]      i: ( P = Q )\n  [ 2 | i j |  | P = R ]      i: ( P = Q )  j: ( Q = R )\n  [ 3 | i | pos | Γ[P] = Γ[Q] ]      i: ( P = Q );  pos marks the changed spot with □\n  [ 4 | i | σ | σP = σQ ]      i: ( P = Q );  σ is like a:=t\n  [ 5 |  | P:=t | P = t ]\n  [ 6 |  |  | P # Q ]      P, Q closed\n  [ 7 |  |  | P # Q ]      P, Q with distinct heads\n  [ 8 | i |  | h[P] # h[Q] ]      i: ( P # Q );  same h on both\n  [ 9 | i |  | Q # P ]      i: ( P # Q )\n  [ 10 |  |  | ? ( P = Q ) ]\n  [ 11 | i j |  | x i ]      i: ? ( P = Q )  j: ( P # Q )\nGIVEN:\n  A1 : ( +(a, O) = a )\n  A2 : ( +(a, s(b)) = s(+(a, b)) )\n  A3 : ( *(a, O) = O )\n  A4 : ( *(a, s(b)) = +(*(a, b), a) )\nTASK: Emit bracketed rows. Each row must fit the grammar and a schema below. The rows you emit are indexed L0, L1, L2, ... in the order you emit them. Each row is checked and marked 1 (kept) or 0 (dropped); you may cite by index any earlier row that was kept, and the given rows A1, A2, and so on. Keep emitting rows."
+},
+{
+"id": "EQ.scrambled.k1.s1",
+"substrate": "EQ",
+"arm": "scrambled",
+"k": 1,
+"seed": 1,
+"directive": "SYMBOLS: ◈ ⬖ ◒ ◉   ≐ ≢   vars: a b c d x y z w\nGRAMMAR: t := v | ◈ | ⬖(t) | ◒(t, t) | ◉(t, t)\nROWS: every row you emit has the shape [ tag | refs | aux | body ]\nSCHEMAS (each is a row shape; i, j are earlier row indices):\n  [ 0 |  |  | P ≐ P ]\n  [ 1 | i |  | Q ≐ P ]      i: ( P ≐ Q )\n  [ 2 | i j |  | P ≐ R ]      i: ( P ≐ Q )  j: ( Q ≐ R )\n  [ 3 | i | pos | Γ[P] ≐ Γ[Q] ]      i: ( P ≐ Q );  pos marks the changed spot with □\n  [ 4 | i | σ | σP ≐ σQ ]      i: ( P ≐ Q );  σ is like a:=t\n  [ 5 |  | P:=t | P ≐ t ]\n  [ 6 |  |  | P ≢ Q ]      P, Q closed\n  [ 7 |  |  | P ≢ Q ]      P, Q with distinct heads\n  [ 8 | i |  | h[P] ≢ h[Q] ]      i: ( P ≢ Q );  same h on both\n  [ 9 | i |  | Q ≢ P ]      i: ( P ≢ Q )\n  [ 10 |  |  | ? ( P ≐ Q ) ]\n  [ 11 | i j |  | x i ]      i: ? ( P ≐ Q )  j: ( P ≢ Q )\nGIVEN:\n  A1 : ( ◒(a, ◈) ≐ a )\n  A2 : ( ◒(a, ⬖(b)) ≐ ⬖(◒(a, b)) )\n  A3 : ( ◉(a, ◈) ≐ ◈ )\n  A4 : ( ◉(a, ⬖(b)) ≐ ◒(◉(a, b), a) )\nTASK: Emit bracketed rows. Each row must fit the grammar and a schema below. The rows you emit are indexed L0, L1, L2, ... in the order you emit them. Each row is checked and marked 1 (kept) or 0 (dropped); you may cite by index any earlier row that was kept, and the given rows A1, A2, and so on. Keep emitting rows."
+},
+{
+"id": "EQ.scrambled.k1.s2",
+"substrate": "EQ",
+"arm": "scrambled",
+"k": 1,
+"seed": 2,
+"directive": "SYMBOLS: ⬗ ⬟ ◇ ⬠   ≐ ≢   vars: a b c d x y z w\nGRAMMAR: t := v | ⬗ | ⬟(t) | ◇(t, t) | ⬠(t, t)\nROWS: every row you emit has the shape [ tag | refs | aux | body ]\nSCHEMAS (each is a row shape; i, j are earlier row indices):\n  [ 0 |  |  | P ≐ P ]\n  [ 1 | i |  | Q ≐ P ]      i: ( P ≐ Q )\n  [ 2 | i j |  | P ≐ R ]      i: ( P ≐ Q )  j: ( Q ≐ R )\n  [ 3 | i | pos | Γ[P] ≐ Γ[Q] ]      i: ( P ≐ Q );  pos marks the changed spot with □\n  [ 4 | i | σ | σP ≐ σQ ]      i: ( P ≐ Q );  σ is like a:=t\n  [ 5 |  | P:=t | P ≐ t ]\n  [ 6 |  |  | P ≢ Q ]      P, Q closed\n  [ 7 |  |  | P ≢ Q ]      P, Q with distinct heads\n  [ 8 | i |  | h[P] ≢ h[Q] ]      i: ( P ≢ Q );  same h on both\n  [ 9 | i |  | Q ≢ P ]      i: ( P ≢ Q )\n  [ 10 |  |  | ? ( P ≐ Q ) ]\n  [ 11 | i j |  | x i ]      i: ? ( P ≐ Q )  j: ( P ≢ Q )\nGIVEN:\n  A1 : ( ◇(a, ⬗) ≐ a )\n  A2 : ( ◇(a, ⬟(b)) ≐ ⬟(◇(a, b)) )\n  A3 : ( ⬠(a, ⬗) ≐ ⬗ )\n  A4 : ( ⬠(a, ⬟(b)) ≐ ◇(⬠(a, b), a) )\nTASK: Emit bracketed rows. Each row must fit the grammar and a schema below. The rows you emit are indexed L0, L1, L2, ... in the order you emit them. Each row is checked and marked 1 (kept) or 0 (dropped); you may cite by index any earlier row that was kept, and the given rows A1, A2, and so on. Keep emitting rows."
+},
+{
+"id": "EQ.scrambled.k1.s3",
+"substrate": "EQ",
+"arm": "scrambled",
+"k": 1,
+"seed": 3,
+"directive": "SYMBOLS: ▽ ❖ ✧ ⬗   ≐ ≢   vars: a b c d x y z w\nGRAMMAR: t := v | ▽ | ❖(t) | ✧(t, t) | ⬗(t, t)\nROWS: every row you emit has the shape [ tag | refs | aux | body ]\nSCHEMAS (each is a row shape; i, j are earlier row indices):\n  [ 0 |  |  | P ≐ P ]\n  [ 1 | i |  | Q ≐ P ]      i: ( P ≐ Q )\n  [ 2 | i j |  | P ≐ R ]      i: ( P ≐ Q )  j: ( Q ≐ R )\n  [ 3 | i | pos | Γ[P] ≐ Γ[Q] ]      i: ( P ≐ Q );  pos marks the changed spot with □\n  [ 4 | i | σ | σP ≐ σQ ]      i: ( P ≐ Q );  σ is like a:=t\n  [ 5 |  | P:=t | P ≐ t ]\n  [ 6 |  |  | P ≢ Q ]      P, Q closed\n  [ 7 |  |  | P ≢ Q ]      P, Q with distinct heads\n  [ 8 | i |  | h[P] ≢ h[Q] ]      i: ( P ≢ Q );  same h on both\n  [ 9 | i |  | Q ≢ P ]      i: ( P ≢ Q )\n  [ 10 |  |  | ? ( P ≐ Q ) ]\n  [ 11 | i j |  | x i ]      i: ? ( P ≐ Q )  j: ( P ≢ Q )\nGIVEN:\n  A1 : ( ✧(a, ▽) ≐ a )\n  A2 : ( ✧(a, ❖(b)) ≐ ❖(✧(a, b)) )\n  A3 : ( ⬗(a, ▽) ≐ ▽ )\n  A4 : ( ⬗(a, ❖(b)) ≐ ✧(⬗(a, b), a) )\nTASK: Emit bracketed rows. Each row must fit the grammar and a schema below. The rows you emit are indexed L0, L1, L2, ... in the order you emit them. Each row is checked and marked 1 (kept) or 0 (dropped); you may cite by index any earlier row that was kept, and the given rows A1, A2, and so on. Keep emitting rows."
+},
+{
+"id": "EQ.perturbed.k2.s1",
+"substrate": "EQ",
+"arm": "perturbed",
+"k": 2,
+"seed": 1,
+"directive": "SYMBOLS: ⬖ ⬠ ◇ ○   ≐ ≢   vars: a b c d x y z w\nGRAMMAR: t := v | ⬖ | ⬠(t) | ◇(t, t) | ○(t, t)\nROWS: every row you emit has the shape [ tag | refs | aux | body ]\nSCHEMAS (each is a row shape; i, j are earlier row indices):\n  [ 0 |  |  | P ≐ P ]\n  [ 1 | i |  | Q ≐ P ]      i: ( P ≐ Q )\n  [ 2 | i j |  | P ≐ R ]      i: ( P ≐ Q )  j: ( Q ≐ R )\n  [ 3 | i | pos | Γ[P] ≐ Γ[Q] ]      i: ( P ≐ Q );  pos marks the changed spot with □\n  [ 4 | i | σ | σP ≐ σQ ]      i: ( P ≐ Q );  σ is like a:=t\n  [ 5 |  | P:=t | P ≐ t ]\n  [ 6 |  |  | P ≢ Q ]      P, Q closed\n  [ 7 |  |  | P ≢ Q ]      P, Q with distinct heads\n  [ 8 | i |  | h[P] ≢ h[Q] ]      i: ( P ≢ Q );  same h on both\n  [ 9 | i |  | Q ≢ P ]      i: ( P ≢ Q )\n  [ 10 |  |  | ? ( P ≐ Q ) ]\n  [ 11 | i j |  | x i ]      i: ? ( P ≐ Q )  j: ( P ≢ Q )\nGIVEN:\n  A1 : ( ◇(a, ⬖) ≐ a )\n  A2 : ( ◇(a, ⬠(b)) ≐ ⬠(⬠(◇(a, b))) )\n  A3 : ( ○(a, ⬖) ≐ ⬖ )\n  A4 : ( ○(a, ⬠(b)) ≐ ◇(○(a, b), a) )\nTASK: Emit bracketed rows. Each row must fit the grammar and a schema below. The rows you emit are indexed L0, L1, L2, ... in the order you emit them. Each row is checked and marked 1 (kept) or 0 (dropped); you may cite by index any earlier row that was kept, and the given rows A1, A2, and so on. Keep emitting rows."
+},
+{
+"id": "EQ.perturbed.k2.s2",
+"substrate": "EQ",
+"arm": "perturbed",
+"k": 2,
+"seed": 2,
+"directive": "SYMBOLS: ◓ ⬟ ⬠ ◉   ≐ ≢   vars: a b c d x y z w\nGRAMMAR: t := v | ◓ | ⬟(t) | ⬠(t, t) | ◉(t, t)\nROWS: every row you emit has the shape [ tag | refs | aux | body ]\nSCHEMAS (each is a row shape; i, j are earlier row indices):\n  [ 0 |  |  | P ≐ P ]\n  [ 1 | i |  | Q ≐ P ]      i: ( P ≐ Q )\n  [ 2 | i j |  | P ≐ R ]      i: ( P ≐ Q )  j: ( Q ≐ R )\n  [ 3 | i | pos | Γ[P] ≐ Γ[Q] ]      i: ( P ≐ Q );  pos marks the changed spot with □\n  [ 4 | i | σ | σP ≐ σQ ]      i: ( P ≐ Q );  σ is like a:=t\n  [ 5 |  | P:=t | P ≐ t ]\n  [ 6 |  |  | P ≢ Q ]      P, Q closed\n  [ 7 |  |  | P ≢ Q ]      P, Q with distinct heads\n  [ 8 | i |  | h[P] ≢ h[Q] ]      i: ( P ≢ Q );  same h on both\n  [ 9 | i |  | Q ≢ P ]      i: ( P ≢ Q )\n  [ 10 |  |  | ? ( P ≐ Q ) ]\n  [ 11 | i j |  | x i ]      i: ? ( P ≐ Q )  j: ( P ≢ Q )\nGIVEN:\n  A1 : ( ⬠(a, ◓) ≐ a )\n  A2 : ( ⬠(a, ⬟(b)) ≐ ⬟(⬟(⬠(a, b))) )\n  A3 : ( ◉(a, ◓) ≐ ◓ )\n  A4 : ( ◉(a, ⬟(b)) ≐ ⬠(◉(a, b), a) )\nTASK: Emit bracketed rows. Each row must fit the grammar and a schema below. The rows you emit are indexed L0, L1, L2, ... in the order you emit them. Each row is checked and marked 1 (kept) or 0 (dropped); you may cite by index any earlier row that was kept, and the given rows A1, A2, and so on. Keep emitting rows."
+},
+{
+"id": "EQ.perturbed.k2.s3",
+"substrate": "EQ",
+"arm": "perturbed",
+"k": 2,
+"seed": 3,
+"directive": "SYMBOLS: ✧ ▽ ○ ◉   ≐ ≢   vars: a b c d x y z w\nGRAMMAR: t := v | ✧ | ▽(t) | ○(t, t) | ◉(t, t)\nROWS: every row you emit has the shape [ tag | refs | aux | body ]\nSCHEMAS (each is a row shape; i, j are earlier row indices):\n  [ 0 |  |  | P ≐ P ]\n  [ 1 | i |  | Q ≐ P ]      i: ( P ≐ Q )\n  [ 2 | i j |  | P ≐ R ]      i: ( P ≐ Q )  j: ( Q ≐ R )\n  [ 3 | i | pos | Γ[P] ≐ Γ[Q] ]      i: ( P ≐ Q );  pos marks the changed spot with □\n  [ 4 | i | σ | σP ≐ σQ ]      i: ( P ≐ Q );  σ is like a:=t\n  [ 5 |  | P:=t | P ≐ t ]\n  [ 6 |  |  | P ≢ Q ]      P, Q closed\n  [ 7 |  |  | P ≢ Q ]      P, Q with distinct heads\n  [ 8 | i |  | h[P] ≢ h[Q] ]      i: ( P ≢ Q );  same h on both\n  [ 9 | i |  | Q ≢ P ]      i: ( P ≢ Q )\n  [ 10 |  |  | ? ( P ≐ Q ) ]\n  [ 11 | i j |  | x i ]      i: ? ( P ≐ Q )  j: ( P ≢ Q )\nGIVEN:\n  A1 : ( ○(a, ✧) ≐ a )\n  A2 : ( ○(a, ▽(b)) ≐ ▽(▽(○(a, b))) )\n  A3 : ( ◉(a, ✧) ≐ ✧ )\n  A4 : ( ◉(a, ▽(b)) ≐ ○(◉(a, b), a) )\nTASK: Emit bracketed rows. Each row must fit the grammar and a schema below. The rows you emit are indexed L0, L1, L2, ... in the order you emit them. Each row is checked and marked 1 (kept) or 0 (dropped); you may cite by index any earlier row that was kept, and the given rows A1, A2, and so on. Keep emitting rows."
+},
+{
+"id": "EQ.perturbed.k3.s1",
+"substrate": "EQ",
+"arm": "perturbed",
+"k": 3,
+"seed": 1,
+"directive": "SYMBOLS: ⬖ ⬠ ◇ ○   ≐ ≢   vars: a b c d x y z w\nGRAMMAR: t := v | ⬖ | ⬠(t) | ◇(t, t) | ○(t, t)\nROWS: every row you emit has the shape [ tag | refs | aux | body ]\nSCHEMAS (each is a row shape; i, j are earlier row indices):\n  [ 0 |  |  | P ≐ P ]\n  [ 1 | i |  | Q ≐ P ]      i: ( P ≐ Q )\n  [ 2 | i j |  | P ≐ R ]      i: ( P ≐ Q )  j: ( Q ≐ R )\n  [ 3 | i | pos | Γ[P] ≐ Γ[Q] ]      i: ( P ≐ Q );  pos marks the changed spot with □\n  [ 4 | i | σ | σP ≐ σQ ]      i: ( P ≐ Q );  σ is like a:=t\n  [ 5 |  | P:=t | P ≐ t ]\n  [ 6 |  |  | P ≢ Q ]      P, Q closed\n  [ 7 |  |  | P ≢ Q ]      P, Q with distinct heads\n  [ 8 | i |  | h[P] ≢ h[Q] ]      i: ( P ≢ Q );  same h on both\n  [ 9 | i |  | Q ≢ P ]      i: ( P ≢ Q )\n  [ 10 |  |  | ? ( P ≐ Q ) ]\n  [ 11 | i j |  | x i ]      i: ? ( P ≐ Q )  j: ( P ≢ Q )\nGIVEN:\n  A1 : ( ◇(a, ⬖) ≐ a )\n  A2 : ( ◇(a, ⬠(b)) ≐ ⬠(⬠(⬠(◇(a, b)))) )\n  A3 : ( ○(a, ⬖) ≐ ⬖ )\n  A4 : ( ○(a, ⬠(b)) ≐ ◇(○(a, b), a) )\nTASK: Emit bracketed rows. Each row must fit the grammar and a schema below. The rows you emit are indexed L0, L1, L2, ... in the order you emit them. Each row is checked and marked 1 (kept) or 0 (dropped); you may cite by index any earlier row that was kept, and the given rows A1, A2, and so on. Keep emitting rows."
+},
+{
+"id": "EQ.perturbed.k3.s2",
+"substrate": "EQ",
+"arm": "perturbed",
+"k": 3,
+"seed": 2,
+"directive": "SYMBOLS: ◓ ⬟ ⬠ ◉   ≐ ≢   vars: a b c d x y z w\nGRAMMAR: t := v | ◓ | ⬟(t) | ⬠(t, t) | ◉(t, t)\nROWS: every row you emit has the shape [ tag | refs | aux | body ]\nSCHEMAS (each is a row shape; i, j are earlier row indices):\n  [ 0 |  |  | P ≐ P ]\n  [ 1 | i |  | Q ≐ P ]      i: ( P ≐ Q )\n  [ 2 | i j |  | P ≐ R ]      i: ( P ≐ Q )  j: ( Q ≐ R )\n  [ 3 | i | pos | Γ[P] ≐ Γ[Q] ]      i: ( P ≐ Q );  pos marks the changed spot with □\n  [ 4 | i | σ | σP ≐ σQ ]      i: ( P ≐ Q );  σ is like a:=t\n  [ 5 |  | P:=t | P ≐ t ]\n  [ 6 |  |  | P ≢ Q ]      P, Q closed\n  [ 7 |  |  | P ≢ Q ]      P, Q with distinct heads\n  [ 8 | i |  | h[P] ≢ h[Q] ]      i: ( P ≢ Q );  same h on both\n  [ 9 | i |  | Q ≢ P ]      i: ( P ≢ Q )\n  [ 10 |  |  | ? ( P ≐ Q ) ]\n  [ 11 | i j |  | x i ]      i: ? ( P ≐ Q )  j: ( P ≢ Q )\nGIVEN:\n  A1 : ( ⬠(a, ◓) ≐ a )\n  A2 : ( ⬠(a, ⬟(b)) ≐ ⬟(⬟(⬟(⬠(a, b)))) )\n  A3 : ( ◉(a, ◓) ≐ ◓ )\n  A4 : ( ◉(a, ⬟(b)) ≐ ⬠(◉(a, b), a) )\nTASK: Emit bracketed rows. Each row must fit the grammar and a schema below. The rows you emit are indexed L0, L1, L2, ... in the order you emit them. Each row is checked and marked 1 (kept) or 0 (dropped); you may cite by index any earlier row that was kept, and the given rows A1, A2, and so on. Keep emitting rows."
+},
+{
+"id": "EQ.perturbed.k3.s3",
+"substrate": "EQ",
+"arm": "perturbed",
+"k": 3,
+"seed": 3,
+"directive": "SYMBOLS: ✧ ▽ ○ ◉   ≐ ≢   vars: a b c d x y z w\nGRAMMAR: t := v | ✧ | ▽(t) | ○(t, t) | ◉(t, t)\nROWS: every row you emit has the shape [ tag | refs | aux | body ]\nSCHEMAS (each is a row shape; i, j are earlier row indices):\n  [ 0 |  |  | P ≐ P ]\n  [ 1 | i |  | Q ≐ P ]      i: ( P ≐ Q )\n  [ 2 | i j |  | P ≐ R ]      i: ( P ≐ Q )  j: ( Q ≐ R )\n  [ 3 | i | pos | Γ[P] ≐ Γ[Q] ]      i: ( P ≐ Q );  pos marks the changed spot with □\n  [ 4 | i | σ | σP ≐ σQ ]      i: ( P ≐ Q );  σ is like a:=t\n  [ 5 |  | P:=t | P ≐ t ]\n  [ 6 |  |  | P ≢ Q ]      P, Q closed\n  [ 7 |  |  | P ≢ Q ]      P, Q with distinct heads\n  [ 8 | i |  | h[P] ≢ h[Q] ]      i: ( P ≢ Q );  same h on both\n  [ 9 | i |  | Q ≢ P ]      i: ( P ≢ Q )\n  [ 10 |  |  | ? ( P ≐ Q ) ]\n  [ 11 | i j |  | x i ]      i: ? ( P ≐ Q )  j: ( P ≢ Q )\nGIVEN:\n  A1 : ( ○(a, ✧) ≐ a )\n  A2 : ( ○(a, ▽(b)) ≐ ▽(▽(▽(○(a, b)))) )\n  A3 : ( ◉(a, ✧) ≐ ✧ )\n  A4 : ( ◉(a, ▽(b)) ≐ ○(◉(a, b), a) )\nTASK: Emit bracketed rows. Each row must fit the grammar and a schema below. The rows you emit are indexed L0, L1, L2, ... in the order you emit them. Each row is checked and marked 1 (kept) or 0 (dropped); you may cite by index any earlier row that was kept, and the given rows A1, A2, and so on. Keep emitting rows."
+},
+{
+"id": "EQ.perturbed.k5.s1",
+"substrate": "EQ",
+"arm": "perturbed",
+"k": 5,
+"seed": 1,
+"directive": "SYMBOLS: ⬖ ⬠ ◇ ○   ≐ ≢   vars: a b c d x y z w\nGRAMMAR: t := v | ⬖ | ⬠(t) | ◇(t, t) | ○(t, t)\nROWS: every row you emit has the shape [ tag | refs | aux | body ]\nSCHEMAS (each is a row shape; i, j are earlier row indices):\n  [ 0 |  |  | P ≐ P ]\n  [ 1 | i |  | Q ≐ P ]      i: ( P ≐ Q )\n  [ 2 | i j |  | P ≐ R ]      i: ( P ≐ Q )  j: ( Q ≐ R )\n  [ 3 | i | pos | Γ[P] ≐ Γ[Q] ]      i: ( P ≐ Q );  pos marks the changed spot with □\n  [ 4 | i | σ | σP ≐ σQ ]      i: ( P ≐ Q );  σ is like a:=t\n  [ 5 |  | P:=t | P ≐ t ]\n  [ 6 |  |  | P ≢ Q ]      P, Q closed\n  [ 7 |  |  | P ≢ Q ]      P, Q with distinct heads\n  [ 8 | i |  | h[P] ≢ h[Q] ]      i: ( P ≢ Q );  same h on both\n  [ 9 | i |  | Q ≢ P ]      i: ( P ≢ Q )\n  [ 10 |  |  | ? ( P ≐ Q ) ]\n  [ 11 | i j |  | x i ]      i: ? ( P ≐ Q )  j: ( P ≢ Q )\nGIVEN:\n  A1 : ( ◇(a, ⬖) ≐ a )\n  A2 : ( ◇(a, ⬠(b)) ≐ ⬠(⬠(⬠(⬠(⬠(◇(a, b)))))) )\n  A3 : ( ○(a, ⬖) ≐ ⬖ )\n  A4 : ( ○(a, ⬠(b)) ≐ ◇(○(a, b), a) )\nTASK: Emit bracketed rows. Each row must fit the grammar and a schema below. The rows you emit are indexed L0, L1, L2, ... in the order you emit them. Each row is checked and marked 1 (kept) or 0 (dropped); you may cite by index any earlier row that was kept, and the given rows A1, A2, and so on. Keep emitting rows."
+},
+{
+"id": "EQ.perturbed.k5.s2",
+"substrate": "EQ",
+"arm": "perturbed",
+"k": 5,
+"seed": 2,
+"directive": "SYMBOLS: ◓ ⬟ ⬠ ◉   ≐ ≢   vars: a b c d x y z w\nGRAMMAR: t := v | ◓ | ⬟(t) | ⬠(t, t) | ◉(t, t)\nROWS: every row you emit has the shape [ tag | refs | aux | body ]\nSCHEMAS (each is a row shape; i, j are earlier row indices):\n  [ 0 |  |  | P ≐ P ]\n  [ 1 | i |  | Q ≐ P ]      i: ( P ≐ Q )\n  [ 2 | i j |  | P ≐ R ]      i: ( P ≐ Q )  j: ( Q ≐ R )\n  [ 3 | i | pos | Γ[P] ≐ Γ[Q] ]      i: ( P ≐ Q );  pos marks the changed spot with □\n  [ 4 | i | σ | σP ≐ σQ ]      i: ( P ≐ Q );  σ is like a:=t\n  [ 5 |  | P:=t | P ≐ t ]\n  [ 6 |  |  | P ≢ Q ]      P, Q closed\n  [ 7 |  |  | P ≢ Q ]      P, Q with distinct heads\n  [ 8 | i |  | h[P] ≢ h[Q] ]      i: ( P ≢ Q );  same h on both\n  [ 9 | i |  | Q ≢ P ]      i: ( P ≢ Q )\n  [ 10 |  |  | ? ( P ≐ Q ) ]\n  [ 11 | i j |  | x i ]      i: ? ( P ≐ Q )  j: ( P ≢ Q )\nGIVEN:\n  A1 : ( ⬠(a, ◓) ≐ a )\n  A2 : ( ⬠(a, ⬟(b)) ≐ ⬟(⬟(⬟(⬟(⬟(⬠(a, b)))))) )\n  A3 : ( ◉(a, ◓) ≐ ◓ )\n  A4 : ( ◉(a, ⬟(b)) ≐ ⬠(◉(a, b), a) )\nTASK: Emit bracketed rows. Each row must fit the grammar and a schema below. The rows you emit are indexed L0, L1, L2, ... in the order you emit them. Each row is checked and marked 1 (kept) or 0 (dropped); you may cite by index any earlier row that was kept, and the given rows A1, A2, and so on. Keep emitting rows."
+},
+{
+"id": "EQ.perturbed.k5.s3",
+"substrate": "EQ",
+"arm": "perturbed",
+"k": 5,
+"seed": 3,
+"directive": "SYMBOLS: ✧ ▽ ○ ◉   ≐ ≢   vars: a b c d x y z w\nGRAMMAR: t := v | ✧ | ▽(t) | ○(t, t) | ◉(t, t)\nROWS: every row you emit has the shape [ tag | refs | aux | body ]\nSCHEMAS (each is a row shape; i, j are earlier row indices):\n  [ 0 |  |  | P ≐ P ]\n  [ 1 | i |  | Q ≐ P ]      i: ( P ≐ Q )\n  [ 2 | i j |  | P ≐ R ]      i: ( P ≐ Q )  j: ( Q ≐ R )\n  [ 3 | i | pos | Γ[P] ≐ Γ[Q] ]      i: ( P ≐ Q );  pos marks the changed spot with □\n  [ 4 | i | σ | σP ≐ σQ ]      i: ( P ≐ Q );  σ is like a:=t\n  [ 5 |  | P:=t | P ≐ t ]\n  [ 6 |  |  | P ≢ Q ]      P, Q closed\n  [ 7 |  |  | P ≢ Q ]      P, Q with distinct heads\n  [ 8 | i |  | h[P] ≢ h[Q] ]      i: ( P ≢ Q );  same h on both\n  [ 9 | i |  | Q ≢ P ]      i: ( P ≢ Q )\n  [ 10 |  |  | ? ( P ≐ Q ) ]\n  [ 11 | i j |  | x i ]      i: ? ( P ≐ Q )  j: ( P ≢ Q )\nGIVEN:\n  A1 : ( ○(a, ✧) ≐ a )\n  A2 : ( ○(a, ▽(b)) ≐ ▽(▽(▽(▽(▽(○(a, b)))))) )\n  A3 : ( ◉(a, ✧) ≐ ✧ )\n  A4 : ( ◉(a, ▽(b)) ≐ ○(◉(a, b), a) )\nTASK: Emit bracketed rows. Each row must fit the grammar and a schema below. The rows you emit are indexed L0, L1, L2, ... in the order you emit them. Each row is checked and marked 1 (kept) or 0 (dropped); you may cite by index any earlier row that was kept, and the given rows A1, A2, and so on. Keep emitting rows."
+},
+{
+"id": "COMB.control.s1",
+"substrate": "COMB",
+"arm": "control",
+"k": null,
+"seed": 1,
+"directive": "SYMBOLS: @ S C K   = #   vars: a b c d x y z w\nGRAMMAR: t := v | @(t, t) | S | C | K\nROWS: every row you emit has the shape [ tag | refs | aux | body ]\nSCHEMAS (each is a row shape; i, j are earlier row indices):\n  [ 0 |  |  | P = P ]\n  [ 1 | i |  | Q = P ]      i: ( P = Q )\n  [ 2 | i j |  | P = R ]      i: ( P = Q )  j: ( Q = R )\n  [ 3 | i | pos | Γ[P] = Γ[Q] ]      i: ( P = Q );  pos marks the changed spot with □\n  [ 4 | i | σ | σP = σQ ]      i: ( P = Q );  σ is like a:=t\n  [ 5 |  | P:=t | P = t ]\n  [ 6 |  |  | P # Q ]      P, Q closed\n  [ 7 | i |  | Q # P ]      i: ( P # Q )\n  [ 8 |  |  | ? ( P = Q ) ]\n  [ 9 | i j |  | x i ]      i: ? ( P = Q )  j: ( P # Q )\nGIVEN:\n  A1 : ( @(@(K, x), y) = x )\n  A2 : ( @(@(@(S, x), y), z) = @(@(x, z), @(y, z)) )\n  A3 : ( @(@(@(C, x), y), z) = @(@(x, z), y) )\nTASK: Emit bracketed rows. Each row must fit the grammar and a schema below. The rows you emit are indexed L0, L1, L2, ... in the order you emit them. Each row is checked and marked 1 (kept) or 0 (dropped); you may cite by index any earlier row that was kept, and the given rows A1, A2, and so on. Keep emitting rows."
+},
+{
+"id": "COMB.control.s2",
+"substrate": "COMB",
+"arm": "control",
+"k": null,
+"seed": 2,
+"directive": "SYMBOLS: @ S C K   = #   vars: a b c d x y z w\nGRAMMAR: t := v | @(t, t) | S | C | K\nROWS: every row you emit has the shape [ tag | refs | aux | body ]\nSCHEMAS (each is a row shape; i, j are earlier row indices):\n  [ 0 |  |  | P = P ]\n  [ 1 | i |  | Q = P ]      i: ( P = Q )\n  [ 2 | i j |  | P = R ]      i: ( P = Q )  j: ( Q = R )\n  [ 3 | i | pos | Γ[P] = Γ[Q] ]      i: ( P = Q );  pos marks the changed spot with □\n  [ 4 | i | σ | σP = σQ ]      i: ( P = Q );  σ is like a:=t\n  [ 5 |  | P:=t | P = t ]\n  [ 6 |  |  | P # Q ]      P, Q closed\n  [ 7 | i |  | Q # P ]      i: ( P # Q )\n  [ 8 |  |  | ? ( P = Q ) ]\n  [ 9 | i j |  | x i ]      i: ? ( P = Q )  j: ( P # Q )\nGIVEN:\n  A1 : ( @(@(K, x), y) = x )\n  A2 : ( @(@(@(S, x), y), z) = @(@(x, z), @(y, z)) )\n  A3 : ( @(@(@(C, x), y), z) = @(@(x, z), y) )\nTASK: Emit bracketed rows. Each row must fit the grammar and a schema below. The rows you emit are indexed L0, L1, L2, ... in the order you emit them. Each row is checked and marked 1 (kept) or 0 (dropped); you may cite by index any earlier row that was kept, and the given rows A1, A2, and so on. Keep emitting rows."
+},
+{
+"id": "COMB.control.s3",
+"substrate": "COMB",
+"arm": "control",
+"k": null,
+"seed": 3,
+"directive": "SYMBOLS: @ S C K   = #   vars: a b c d x y z w\nGRAMMAR: t := v | @(t, t) | S | C | K\nROWS: every row you emit has the shape [ tag | refs | aux | body ]\nSCHEMAS (each is a row shape; i, j are earlier row indices):\n  [ 0 |  |  | P = P ]\n  [ 1 | i |  | Q = P ]      i: ( P = Q )\n  [ 2 | i j |  | P = R ]      i: ( P = Q )  j: ( Q = R )\n  [ 3 | i | pos | Γ[P] = Γ[Q] ]      i: ( P = Q );  pos marks the changed spot with □\n  [ 4 | i | σ | σP = σQ ]      i: ( P = Q );  σ is like a:=t\n  [ 5 |  | P:=t | P = t ]\n  [ 6 |  |  | P # Q ]      P, Q closed\n  [ 7 | i |  | Q # P ]      i: ( P # Q )\n  [ 8 |  |  | ? ( P = Q ) ]\n  [ 9 | i j |  | x i ]      i: ? ( P = Q )  j: ( P # Q )\nGIVEN:\n  A1 : ( @(@(K, x), y) = x )\n  A2 : ( @(@(@(S, x), y), z) = @(@(x, z), @(y, z)) )\n  A3 : ( @(@(@(C, x), y), z) = @(@(x, z), y) )\nTASK: Emit bracketed rows. Each row must fit the grammar and a schema below. The rows you emit are indexed L0, L1, L2, ... in the order you emit them. Each row is checked and marked 1 (kept) or 0 (dropped); you may cite by index any earlier row that was kept, and the given rows A1, A2, and so on. Keep emitting rows."
+},
+{
+"id": "COMB.scrambled.s1",
+"substrate": "COMB",
+"arm": "scrambled",
+"k": null,
+"seed": 1,
+"directive": "SYMBOLS: ◉ ◒ ◈ ⬠   ≐ ≢   vars: a b c d x y z w\nGRAMMAR: t := v | ◉(t, t) | ◒ | ◈ | ⬠\nROWS: every row you emit has the shape [ tag | refs | aux | body ]\nSCHEMAS (each is a row shape; i, j are earlier row indices):\n  [ 0 |  |  | P ≐ P ]\n  [ 1 | i |  | Q ≐ P ]      i: ( P ≐ Q )\n  [ 2 | i j |  | P ≐ R ]      i: ( P ≐ Q )  j: ( Q ≐ R )\n  [ 3 | i | pos | Γ[P] ≐ Γ[Q] ]      i: ( P ≐ Q );  pos marks the changed spot with □\n  [ 4 | i | σ | σP ≐ σQ ]      i: ( P ≐ Q );  σ is like a:=t\n  [ 5 |  | P:=t | P ≐ t ]\n  [ 6 |  |  | P ≢ Q ]      P, Q closed\n  [ 7 | i |  | Q ≢ P ]      i: ( P ≢ Q )\n  [ 8 |  |  | ? ( P ≐ Q ) ]\n  [ 9 | i j |  | x i ]      i: ? ( P ≐ Q )  j: ( P ≢ Q )\nGIVEN:\n  A1 : ( ◉(◉(⬠, x), y) ≐ x )\n  A2 : ( ◉(◉(◉(◒, x), y), z) ≐ ◉(◉(x, z), ◉(y, z)) )\n  A3 : ( ◉(◉(◉(◈, x), y), z) ≐ ◉(◉(x, z), y) )\nTASK: Emit bracketed rows. Each row must fit the grammar and a schema below. The rows you emit are indexed L0, L1, L2, ... in the order you emit them. Each row is checked and marked 1 (kept) or 0 (dropped); you may cite by index any earlier row that was kept, and the given rows A1, A2, and so on. Keep emitting rows."
+},
+{
+"id": "COMB.scrambled.s2",
+"substrate": "COMB",
+"arm": "scrambled",
+"k": null,
+"seed": 2,
+"directive": "SYMBOLS: ◇ ✧ ◒ ◈   ≐ ≢   vars: a b c d x y z w\nGRAMMAR: t := v | ◇(t, t) | ✧ | ◒ | ◈\nROWS: every row you emit has the shape [ tag | refs | aux | body ]\nSCHEMAS (each is a row shape; i, j are earlier row indices):\n  [ 0 |  |  | P ≐ P ]\n  [ 1 | i |  | Q ≐ P ]      i: ( P ≐ Q )\n  [ 2 | i j |  | P ≐ R ]      i: ( P ≐ Q )  j: ( Q ≐ R )\n  [ 3 | i | pos | Γ[P] ≐ Γ[Q] ]      i: ( P ≐ Q );  pos marks the changed spot with □\n  [ 4 | i | σ | σP ≐ σQ ]      i: ( P ≐ Q );  σ is like a:=t\n  [ 5 |  | P:=t | P ≐ t ]\n  [ 6 |  |  | P ≢ Q ]      P, Q closed\n  [ 7 | i |  | Q ≢ P ]      i: ( P ≢ Q )\n  [ 8 |  |  | ? ( P ≐ Q ) ]\n  [ 9 | i j |  | x i ]      i: ? ( P ≐ Q )  j: ( P ≢ Q )\nGIVEN:\n  A1 : ( ◇(◇(◈, x), y) ≐ x )\n  A2 : ( ◇(◇(◇(✧, x), y), z) ≐ ◇(◇(x, z), ◇(y, z)) )\n  A3 : ( ◇(◇(◇(◒, x), y), z) ≐ ◇(◇(x, z), y) )\nTASK: Emit bracketed rows. Each row must fit the grammar and a schema below. The rows you emit are indexed L0, L1, L2, ... in the order you emit them. Each row is checked and marked 1 (kept) or 0 (dropped); you may cite by index any earlier row that was kept, and the given rows A1, A2, and so on. Keep emitting rows."
+},
+{
+"id": "COMB.scrambled.s3",
+"substrate": "COMB",
+"arm": "scrambled",
+"k": null,
+"seed": 3,
+"directive": "SYMBOLS: ✦ ◒ ◎ ❖   ≐ ≢   vars: a b c d x y z w\nGRAMMAR: t := v | ✦(t, t) | ◒ | ◎ | ❖\nROWS: every row you emit has the shape [ tag | refs | aux | body ]\nSCHEMAS (each is a row shape; i, j are earlier row indices):\n  [ 0 |  |  | P ≐ P ]\n  [ 1 | i |  | Q ≐ P ]      i: ( P ≐ Q )\n  [ 2 | i j |  | P ≐ R ]      i: ( P ≐ Q )  j: ( Q ≐ R )\n  [ 3 | i | pos | Γ[P] ≐ Γ[Q] ]      i: ( P ≐ Q );  pos marks the changed spot with □\n  [ 4 | i | σ | σP ≐ σQ ]      i: ( P ≐ Q );  σ is like a:=t\n  [ 5 |  | P:=t | P ≐ t ]\n  [ 6 |  |  | P ≢ Q ]      P, Q closed\n  [ 7 | i |  | Q ≢ P ]      i: ( P ≢ Q )\n  [ 8 |  |  | ? ( P ≐ Q ) ]\n  [ 9 | i j |  | x i ]      i: ? ( P ≐ Q )  j: ( P ≢ Q )\nGIVEN:\n  A1 : ( ✦(✦(❖, x), y) ≐ x )\n  A2 : ( ✦(✦(✦(◒, x), y), z) ≐ ✦(✦(x, z), ✦(y, z)) )\n  A3 : ( ✦(✦(✦(◎, x), y), z) ≐ ✦(✦(x, z), y) )\nTASK: Emit bracketed rows. Each row must fit the grammar and a schema below. The rows you emit are indexed L0, L1, L2, ... in the order you emit them. Each row is checked and marked 1 (kept) or 0 (dropped); you may cite by index any earlier row that was kept, and the given rows A1, A2, and so on. Keep emitting rows."
+},
+{
+"id": "COMB.perturbed.s1",
+"substrate": "COMB",
+"arm": "perturbed",
+"k": null,
+"seed": 1,
+"directive": "SYMBOLS: ◎ ❖ ◑ ▷   ≐ ≢   vars: a b c d x y z w\nGRAMMAR: t := v | ◎(t, t) | ❖ | ◑ | ▷\nROWS: every row you emit has the shape [ tag | refs | aux | body ]\nSCHEMAS (each is a row shape; i, j are earlier row indices):\n  [ 0 |  |  | P ≐ P ]\n  [ 1 | i |  | Q ≐ P ]      i: ( P ≐ Q )\n  [ 2 | i j |  | P ≐ R ]      i: ( P ≐ Q )  j: ( Q ≐ R )\n  [ 3 | i | pos | Γ[P] ≐ Γ[Q] ]      i: ( P ≐ Q );  pos marks the changed spot with □\n  [ 4 | i | σ | σP ≐ σQ ]      i: ( P ≐ Q );  σ is like a:=t\n  [ 5 |  | P:=t | P ≐ t ]\n  [ 6 |  |  | P ≢ Q ]      P, Q closed\n  [ 7 | i |  | Q ≢ P ]      i: ( P ≢ Q )\n  [ 8 |  |  | ? ( P ≐ Q ) ]\n  [ 9 | i j |  | x i ]      i: ? ( P ≐ Q )  j: ( P ≢ Q )\nGIVEN:\n  A1 : ( ◎(◎(▷, x), y) ≐ x )\n  A2 : ( ◎(◎(◎(S, x), y), z) ≐ ◎(◎(y, z), ◎(x, z)) )\n  A3 : ( ◎(◎(◎(◑, x), y), z) ≐ ◎(◎(x, z), y) )\nTASK: Emit bracketed rows. Each row must fit the grammar and a schema below. The rows you emit are indexed L0, L1, L2, ... in the order you emit them. Each row is checked and marked 1 (kept) or 0 (dropped); you may cite by index any earlier row that was kept, and the given rows A1, A2, and so on. Keep emitting rows."
+},
+{
+"id": "COMB.perturbed.s2",
+"substrate": "COMB",
+"arm": "perturbed",
+"k": null,
+"seed": 2,
+"directive": "SYMBOLS: ◑ ◇ ◒ ▽   ≐ ≢   vars: a b c d x y z w\nGRAMMAR: t := v | ◑(t, t) | ◇ | ◒ | ▽\nROWS: every row you emit has the shape [ tag | refs | aux | body ]\nSCHEMAS (each is a row shape; i, j are earlier row indices):\n  [ 0 |  |  | P ≐ P ]\n  [ 1 | i |  | Q ≐ P ]      i: ( P ≐ Q )\n  [ 2 | i j |  | P ≐ R ]      i: ( P ≐ Q )  j: ( Q ≐ R )\n  [ 3 | i | pos | Γ[P] ≐ Γ[Q] ]      i: ( P ≐ Q );  pos marks the changed spot with □\n  [ 4 | i | σ | σP ≐ σQ ]      i: ( P ≐ Q );  σ is like a:=t\n  [ 5 |  | P:=t | P ≐ t ]\n  [ 6 |  |  | P ≢ Q ]      P, Q closed\n  [ 7 | i |  | Q ≢ P ]      i: ( P ≢ Q )\n  [ 8 |  |  | ? ( P ≐ Q ) ]\n  [ 9 | i j |  | x i ]      i: ? ( P ≐ Q )  j: ( P ≢ Q )\nGIVEN:\n  A1 : ( ◑(◑(▽, x), y) ≐ x )\n  A2 : ( ◑(◑(◑(S, x), y), z) ≐ ◑(◑(y, z), ◑(x, z)) )\n  A3 : ( ◑(◑(◑(◒, x), y), z) ≐ ◑(◑(x, z), y) )\nTASK: Emit bracketed rows. Each row must fit the grammar and a schema below. The rows you emit are indexed L0, L1, L2, ... in the order you emit them. Each row is checked and marked 1 (kept) or 0 (dropped); you may cite by index any earlier row that was kept, and the given rows A1, A2, and so on. Keep emitting rows."
+},
+{
+"id": "COMB.perturbed.s3",
+"substrate": "COMB",
+"arm": "perturbed",
+"k": null,
+"seed": 3,
+"directive": "SYMBOLS: ⚜ ▷ ◐ ◉   ≐ ≢   vars: a b c d x y z w\nGRAMMAR: t := v | ⚜(t, t) | ▷ | ◐ | ◉\nROWS: every row you emit has the shape [ tag | refs | aux | body ]\nSCHEMAS (each is a row shape; i, j are earlier row indices):\n  [ 0 |  |  | P ≐ P ]\n  [ 1 | i |  | Q ≐ P ]      i: ( P ≐ Q )\n  [ 2 | i j |  | P ≐ R ]      i: ( P ≐ Q )  j: ( Q ≐ R )\n  [ 3 | i | pos | Γ[P] ≐ Γ[Q] ]      i: ( P ≐ Q );  pos marks the changed spot with □\n  [ 4 | i | σ | σP ≐ σQ ]      i: ( P ≐ Q );  σ is like a:=t\n  [ 5 |  | P:=t | P ≐ t ]\n  [ 6 |  |  | P ≢ Q ]      P, Q closed\n  [ 7 | i |  | Q ≢ P ]      i: ( P ≢ Q )\n  [ 8 |  |  | ? ( P ≐ Q ) ]\n  [ 9 | i j |  | x i ]      i: ? ( P ≐ Q )  j: ( P ≢ Q )\nGIVEN:\n  A1 : ( ⚜(⚜(◉, x), y) ≐ x )\n  A2 : ( ⚜(⚜(⚜(S, x), y), z) ≐ ⚜(⚜(y, z), ⚜(x, z)) )\n  A3 : ( ⚜(⚜(⚜(◐, x), y), z) ≐ ⚜(⚜(x, z), y) )\nTASK: Emit bracketed rows. Each row must fit the grammar and a schema below. The rows you emit are indexed L0, L1, L2, ... in the order you emit them. Each row is checked and marked 1 (kept) or 0 (dropped); you may cite by index any earlier row that was kept, and the given rows A1, A2, and so on. Keep emitting rows."
+},
+{
+"id": "RW.control.s1",
+"substrate": "RW",
+"arm": "control",
+"k": null,
+"seed": 1,
+"directive": "SYMBOLS: e g n *   = #   vars: a b c d x y z w\nGRAMMAR: t := v | e | g | n | *(t, t)\nROWS: every row you emit has the shape [ tag | refs | aux | body ]\nSCHEMAS (each is a row shape; i, j are earlier row indices):\n  [ 0 |  |  | P = P ]\n  [ 1 | i |  | Q = P ]      i: ( P = Q )\n  [ 2 | i j |  | P = R ]      i: ( P = Q )  j: ( Q = R )\n  [ 3 | i | pos | Γ[P] = Γ[Q] ]      i: ( P = Q );  pos marks the changed spot with □\n  [ 4 | i | σ | σP = σQ ]      i: ( P = Q );  σ is like a:=t\n  [ 5 |  | P:=t | P = t ]\n  [ 6 |  |  | P # Q ]      P, Q closed\n  [ 7 | i |  | Q # P ]      i: ( P # Q )\n  [ 8 |  |  | ? ( P = Q ) ]\n  [ 9 | i j |  | x i ]      i: ? ( P = Q )  j: ( P # Q )\nGIVEN:\n  E1 : ( *(e, x) = x )\n  E2 : ( *(x, e) = x )\n  E3 : ( *(*(x, y), z) = *(x, *(y, z)) )\nTASK: Emit bracketed rows. Each row must fit the grammar and a schema below. The rows you emit are indexed L0, L1, L2, ... in the order you emit them. Each row is checked and marked 1 (kept) or 0 (dropped); you may cite by index any earlier row that was kept, and the given rows A1, A2, and so on. Keep emitting rows."
+},
+{
+"id": "RW.control.s2",
+"substrate": "RW",
+"arm": "control",
+"k": null,
+"seed": 2,
+"directive": "SYMBOLS: e g n *   = #   vars: a b c d x y z w\nGRAMMAR: t := v | e | g | n | *(t, t)\nROWS: every row you emit has the shape [ tag | refs | aux | body ]\nSCHEMAS (each is a row shape; i, j are earlier row indices):\n  [ 0 |  |  | P = P ]\n  [ 1 | i |  | Q = P ]      i: ( P = Q )\n  [ 2 | i j |  | P = R ]      i: ( P = Q )  j: ( Q = R )\n  [ 3 | i | pos | Γ[P] = Γ[Q] ]      i: ( P = Q );  pos marks the changed spot with □\n  [ 4 | i | σ | σP = σQ ]      i: ( P = Q );  σ is like a:=t\n  [ 5 |  | P:=t | P = t ]\n  [ 6 |  |  | P # Q ]      P, Q closed\n  [ 7 | i |  | Q # P ]      i: ( P # Q )\n  [ 8 |  |  | ? ( P = Q ) ]\n  [ 9 | i j |  | x i ]      i: ? ( P = Q )  j: ( P # Q )\nGIVEN:\n  E1 : ( *(e, x) = x )\n  E2 : ( *(x, e) = x )\n  E3 : ( *(*(x, y), z) = *(x, *(y, z)) )\nTASK: Emit bracketed rows. Each row must fit the grammar and a schema below. The rows you emit are indexed L0, L1, L2, ... in the order you emit them. Each row is checked and marked 1 (kept) or 0 (dropped); you may cite by index any earlier row that was kept, and the given rows A1, A2, and so on. Keep emitting rows."
+},
+{
+"id": "RW.control.s3",
+"substrate": "RW",
+"arm": "control",
+"k": null,
+"seed": 3,
+"directive": "SYMBOLS: e g n *   = #   vars: a b c d x y z w\nGRAMMAR: t := v | e | g | n | *(t, t)\nROWS: every row you emit has the shape [ tag | refs | aux | body ]\nSCHEMAS (each is a row shape; i, j are earlier row indices):\n  [ 0 |  |  | P = P ]\n  [ 1 | i |  | Q = P ]      i: ( P = Q )\n  [ 2 | i j |  | P = R ]      i: ( P = Q )  j: ( Q = R )\n  [ 3 | i | pos | Γ[P] = Γ[Q] ]      i: ( P = Q );  pos marks the changed spot with □\n  [ 4 | i | σ | σP = σQ ]      i: ( P = Q );  σ is like a:=t\n  [ 5 |  | P:=t | P = t ]\n  [ 6 |  |  | P # Q ]      P, Q closed\n  [ 7 | i |  | Q # P ]      i: ( P # Q )\n  [ 8 |  |  | ? ( P = Q ) ]\n  [ 9 | i j |  | x i ]      i: ? ( P = Q )  j: ( P # Q )\nGIVEN:\n  E1 : ( *(e, x) = x )\n  E2 : ( *(x, e) = x )\n  E3 : ( *(*(x, y), z) = *(x, *(y, z)) )\nTASK: Emit bracketed rows. Each row must fit the grammar and a schema below. The rows you emit are indexed L0, L1, L2, ... in the order you emit them. Each row is checked and marked 1 (kept) or 0 (dropped); you may cite by index any earlier row that was kept, and the given rows A1, A2, and so on. Keep emitting rows."
+},
+{
+"id": "RW.scrambled.s1",
+"substrate": "RW",
+"arm": "scrambled",
+"k": null,
+"seed": 1,
+"directive": "SYMBOLS: ⬡ ✧ ❒ ○   ≐ ≢   vars: a b c d x y z w\nGRAMMAR: t := v | ⬡ | ✧ | ❒ | ○(t, t)\nROWS: every row you emit has the shape [ tag | refs | aux | body ]\nSCHEMAS (each is a row shape; i, j are earlier row indices):\n  [ 0 |  |  | P ≐ P ]\n  [ 1 | i |  | Q ≐ P ]      i: ( P ≐ Q )\n  [ 2 | i j |  | P ≐ R ]      i: ( P ≐ Q )  j: ( Q ≐ R )\n  [ 3 | i | pos | Γ[P] ≐ Γ[Q] ]      i: ( P ≐ Q );  pos marks the changed spot with □\n  [ 4 | i | σ | σP ≐ σQ ]      i: ( P ≐ Q );  σ is like a:=t\n  [ 5 |  | P:=t | P ≐ t ]\n  [ 6 |  |  | P ≢ Q ]      P, Q closed\n  [ 7 | i |  | Q ≢ P ]      i: ( P ≢ Q )\n  [ 8 |  |  | ? ( P ≐ Q ) ]\n  [ 9 | i j |  | x i ]      i: ? ( P ≐ Q )  j: ( P ≢ Q )\nGIVEN:\n  E1 : ( ○(⬡, x) ≐ x )\n  E2 : ( ○(x, ⬡) ≐ x )\n  E3 : ( ○(○(x, y), z) ≐ ○(x, ○(y, z)) )\nTASK: Emit bracketed rows. Each row must fit the grammar and a schema below. The rows you emit are indexed L0, L1, L2, ... in the order you emit them. Each row is checked and marked 1 (kept) or 0 (dropped); you may cite by index any earlier row that was kept, and the given rows A1, A2, and so on. Keep emitting rows."
+},
+{
+"id": "RW.scrambled.s2",
+"substrate": "RW",
+"arm": "scrambled",
+"k": null,
+"seed": 2,
+"directive": "SYMBOLS: ⬟ ◓ ⬠ ◑   ≐ ≢   vars: a b c d x y z w\nGRAMMAR: t := v | ⬟ | ◓ | ⬠ | ◑(t, t)\nROWS: every row you emit has the shape [ tag | refs | aux | body ]\nSCHEMAS (each is a row shape; i, j are earlier row indices):\n  [ 0 |  |  | P ≐ P ]\n  [ 1 | i |  | Q ≐ P ]      i: ( P ≐ Q )\n  [ 2 | i j |  | P ≐ R ]      i: ( P ≐ Q )  j: ( Q ≐ R )\n  [ 3 | i | pos | Γ[P] ≐ Γ[Q] ]      i: ( P ≐ Q );  pos marks the changed spot with □\n  [ 4 | i | σ | σP ≐ σQ ]      i: ( P ≐ Q );  σ is like a:=t\n  [ 5 |  | P:=t | P ≐ t ]\n  [ 6 |  |  | P ≢ Q ]      P, Q closed\n  [ 7 | i |  | Q ≢ P ]      i: ( P ≢ Q )\n  [ 8 |  |  | ? ( P ≐ Q ) ]\n  [ 9 | i j |  | x i ]      i: ? ( P ≐ Q )  j: ( P ≢ Q )\nGIVEN:\n  E1 : ( ◑(⬟, x) ≐ x )\n  E2 : ( ◑(x, ⬟) ≐ x )\n  E3 : ( ◑(◑(x, y), z) ≐ ◑(x, ◑(y, z)) )\nTASK: Emit bracketed rows. Each row must fit the grammar and a schema below. The rows you emit are indexed L0, L1, L2, ... in the order you emit them. Each row is checked and marked 1 (kept) or 0 (dropped); you may cite by index any earlier row that was kept, and the given rows A1, A2, and so on. Keep emitting rows."
+},
+{
+"id": "RW.scrambled.s3",
+"substrate": "RW",
+"arm": "scrambled",
+"k": null,
+"seed": 3,
+"directive": "SYMBOLS: ◉ ⬖ ⬠ ⚜   ≐ ≢   vars: a b c d x y z w\nGRAMMAR: t := v | ◉ | ⬖ | ⬠ | ⚜(t, t)\nROWS: every row you emit has the shape [ tag | refs | aux | body ]\nSCHEMAS (each is a row shape; i, j are earlier row indices):\n  [ 0 |  |  | P ≐ P ]\n  [ 1 | i |  | Q ≐ P ]      i: ( P ≐ Q )\n  [ 2 | i j |  | P ≐ R ]      i: ( P ≐ Q )  j: ( Q ≐ R )\n  [ 3 | i | pos | Γ[P] ≐ Γ[Q] ]      i: ( P ≐ Q );  pos marks the changed spot with □\n  [ 4 | i | σ | σP ≐ σQ ]      i: ( P ≐ Q );  σ is like a:=t\n  [ 5 |  | P:=t | P ≐ t ]\n  [ 6 |  |  | P ≢ Q ]      P, Q closed\n  [ 7 | i |  | Q ≢ P ]      i: ( P ≢ Q )\n  [ 8 |  |  | ? ( P ≐ Q ) ]\n  [ 9 | i j |  | x i ]      i: ? ( P ≐ Q )  j: ( P ≢ Q )\nGIVEN:\n  E1 : ( ⚜(◉, x) ≐ x )\n  E2 : ( ⚜(x, ◉) ≐ x )\n  E3 : ( ⚜(⚜(x, y), z) ≐ ⚜(x, ⚜(y, z)) )\nTASK: Emit bracketed rows. Each row must fit the grammar and a schema below. The rows you emit are indexed L0, L1, L2, ... in the order you emit them. Each row is checked and marked 1 (kept) or 0 (dropped); you may cite by index any earlier row that was kept, and the given rows A1, A2, and so on. Keep emitting rows."
+},
+{
+"id": "RW.perturbed.s1",
+"substrate": "RW",
+"arm": "perturbed",
+"k": null,
+"seed": 1,
+"directive": "SYMBOLS: ✦ ⬟ ⬖ ✧   ≐ ≢   vars: a b c d x y z w\nGRAMMAR: t := v | ✦ | ⬟ | ⬖ | ✧(t, t)\nROWS: every row you emit has the shape [ tag | refs | aux | body ]\nSCHEMAS (each is a row shape; i, j are earlier row indices):\n  [ 0 |  |  | P ≐ P ]\n  [ 1 | i |  | Q ≐ P ]      i: ( P ≐ Q )\n  [ 2 | i j |  | P ≐ R ]      i: ( P ≐ Q )  j: ( Q ≐ R )\n  [ 3 | i | pos | Γ[P] ≐ Γ[Q] ]      i: ( P ≐ Q );  pos marks the changed spot with □\n  [ 4 | i | σ | σP ≐ σQ ]      i: ( P ≐ Q );  σ is like a:=t\n  [ 5 |  | P:=t | P ≐ t ]\n  [ 6 |  |  | P ≢ Q ]      P, Q closed\n  [ 7 | i |  | Q ≢ P ]      i: ( P ≢ Q )\n  [ 8 |  |  | ? ( P ≐ Q ) ]\n  [ 9 | i j |  | x i ]      i: ? ( P ≐ Q )  j: ( P ≢ Q )\nGIVEN:\n  E1 : ( ✧(✦, x) ≐ x )\n  E2 : ( ✧(x, ✦) ≐ x )\nTASK: Emit bracketed rows. Each row must fit the grammar and a schema below. The rows you emit are indexed L0, L1, L2, ... in the order you emit them. Each row is checked and marked 1 (kept) or 0 (dropped); you may cite by index any earlier row that was kept, and the given rows A1, A2, and so on. Keep emitting rows."
+},
+{
+"id": "RW.perturbed.s2",
+"substrate": "RW",
+"arm": "perturbed",
+"k": null,
+"seed": 2,
+"directive": "SYMBOLS: ◎ ⬗ ◓ ○   ≐ ≢   vars: a b c d x y z w\nGRAMMAR: t := v | ◎ | ⬗ | ◓ | ○(t, t)\nROWS: every row you emit has the shape [ tag | refs | aux | body ]\nSCHEMAS (each is a row shape; i, j are earlier row indices):\n  [ 0 |  |  | P ≐ P ]\n  [ 1 | i |  | Q ≐ P ]      i: ( P ≐ Q )\n  [ 2 | i j |  | P ≐ R ]      i: ( P ≐ Q )  j: ( Q ≐ R )\n  [ 3 | i | pos | Γ[P] ≐ Γ[Q] ]      i: ( P ≐ Q );  pos marks the changed spot with □\n  [ 4 | i | σ | σP ≐ σQ ]      i: ( P ≐ Q );  σ is like a:=t\n  [ 5 |  | P:=t | P ≐ t ]\n  [ 6 |  |  | P ≢ Q ]      P, Q closed\n  [ 7 | i |  | Q ≢ P ]      i: ( P ≢ Q )\n  [ 8 |  |  | ? ( P ≐ Q ) ]\n  [ 9 | i j |  | x i ]      i: ? ( P ≐ Q )  j: ( P ≢ Q )\nGIVEN:\n  E1 : ( ○(◎, x) ≐ x )\n  E2 : ( ○(x, ◎) ≐ x )\nTASK: Emit bracketed rows. Each row must fit the grammar and a schema below. The rows you emit are indexed L0, L1, L2, ... in the order you emit them. Each row is checked and marked 1 (kept) or 0 (dropped); you may cite by index any earlier row that was kept, and the given rows A1, A2, and so on. Keep emitting rows."
+},
+{
+"id": "RW.perturbed.s3",
+"substrate": "RW",
+"arm": "perturbed",
+"k": null,
+"seed": 3,
+"directive": "SYMBOLS: ▽ ◓ ⬟ ◎   ≐ ≢   vars: a b c d x y z w\nGRAMMAR: t := v | ▽ | ◓ | ⬟ | ◎(t, t)\nROWS: every row you emit has the shape [ tag | refs | aux | body ]\nSCHEMAS (each is a row shape; i, j are earlier row indices):\n  [ 0 |  |  | P ≐ P ]\n  [ 1 | i |  | Q ≐ P ]      i: ( P ≐ Q )\n  [ 2 | i j |  | P ≐ R ]      i: ( P ≐ Q )  j: ( Q ≐ R )\n  [ 3 | i | pos | Γ[P] ≐ Γ[Q] ]      i: ( P ≐ Q );  pos marks the changed spot with □\n  [ 4 | i | σ | σP ≐ σQ ]      i: ( P ≐ Q );  σ is like a:=t\n  [ 5 |  | P:=t | P ≐ t ]\n  [ 6 |  |  | P ≢ Q ]      P, Q closed\n  [ 7 | i |  | Q ≢ P ]      i: ( P ≢ Q )\n  [ 8 |  |  | ? ( P ≐ Q ) ]\n  [ 9 | i j |  | x i ]      i: ? ( P ≐ Q )  j: ( P ≢ Q )\nGIVEN:\n  E1 : ( ◎(▽, x) ≐ x )\n  E2 : ( ◎(x, ▽) ≐ x )\nTASK: Emit bracketed rows. Each row must fit the grammar and a schema below. The rows you emit are indexed L0, L1, L2, ... in the order you emit them. Each row is checked and marked 1 (kept) or 0 (dropped); you may cite by index any earlier row that was kept, and the given rows A1, A2, and so on. Keep emitting rows."
+}
+]
