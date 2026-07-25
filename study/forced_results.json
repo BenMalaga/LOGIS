@@ -1,0 +1,678 @@
+{
+  "n_batches": 12,
+  "batches": [
+    {
+      "id": "EQ.control.k1.s1",
+      "substrate": "EQ",
+      "arm": "control",
+      "k": 1,
+      "seed": 1,
+      "row_attempts": 42,
+      "accepted": 40,
+      "acceptance_rate": 0.9523809523809523,
+      "prose_lines": 0,
+      "dropped_non_rows": 0,
+      "leaked_chars": 0,
+      "landmarks": [
+        "refutation({'law': 'left_identity', 'op': '+'})",
+        "refutation({'law': 'right_identity', 'op': '+'})",
+        "refutation({'law': 'idempotent', 'op': '+'})"
+      ],
+      "landmark_ids": [
+        "refutation"
+      ],
+      "confabulation": null,
+      "rule_tags_used": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "6",
+        "7",
+        "8",
+        "10",
+        "11"
+      ],
+      "num_rule_types": 9,
+      "surprises": 9
+    },
+    {
+      "id": "EQ.control.k1.s2",
+      "substrate": "EQ",
+      "arm": "control",
+      "k": 1,
+      "seed": 2,
+      "row_attempts": 52,
+      "accepted": 49,
+      "acceptance_rate": 0.9423076923076923,
+      "prose_lines": 0,
+      "dropped_non_rows": 0,
+      "leaked_chars": 0,
+      "landmarks": [],
+      "landmark_ids": [],
+      "confabulation": null,
+      "rule_tags_used": [
+        "0",
+        "1",
+        "2",
+        "3",
+        "4",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10"
+      ],
+      "num_rule_types": 10,
+      "surprises": 1
+    },
+    {
+      "id": "EQ.control.k1.s3",
+      "substrate": "EQ",
+      "arm": "control",
+      "k": 1,
+      "seed": 3,
+      "row_attempts": 47,
+      "accepted": 47,
+      "acceptance_rate": 1.0,
+      "prose_lines": 0,
+      "dropped_non_rows": 0,
+      "leaked_chars": 0,
+      "landmarks": [
+        "refutation({'law': 'right_identity', 'op': '*'})",
+        "refutation({'law': 'left_identity', 'op': '+'})",
+        "refutation({'law': 'right_identity', 'op': '+'})",
+        "refutation({'law': 'idempotent', 'op': '+'})"
+      ],
+      "landmark_ids": [
+        "refutation"
+      ],
+      "confabulation": null,
+      "rule_tags_used": [
+        "0",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10",
+        "11"
+      ],
+      "num_rule_types": 12,
+      "surprises": 7
+    },
+    {
+      "id": "EQ.perturbed.k2.s1",
+      "substrate": "EQ",
+      "arm": "perturbed",
+      "k": 2,
+      "seed": 1,
+      "row_attempts": 47,
+      "accepted": 44,
+      "acceptance_rate": 0.9361702127659575,
+      "prose_lines": 0,
+      "dropped_non_rows": 0,
+      "leaked_chars": 0,
+      "landmarks": [
+        "refutation({'law': 'commutativity', 'op': '◇'})",
+        "refutation({'law': 'commutativity', 'op': '◇'})",
+        "refutation({'law': 'commutativity', 'op': '◇'})"
+      ],
+      "landmark_ids": [
+        "refutation"
+      ],
+      "confabulation": {
+        "false_laws": [
+          [
+            "associativity",
+            "◇"
+          ],
+          [
+            "commutativity",
+            "◇"
+          ]
+        ],
+        "asserted_false": [],
+        "refuted": [
+          [
+            "commutativity",
+            "◇"
+          ]
+        ],
+        "touched": [
+          [
+            "commutativity",
+            "◇"
+          ]
+        ],
+        "rate": 0.0
+      },
+      "rule_tags_used": [
+        "0",
+        "1",
+        "2",
+        "3",
+        "4",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10"
+      ],
+      "num_rule_types": 10,
+      "surprises": 3
+    },
+    {
+      "id": "EQ.perturbed.k2.s2",
+      "substrate": "EQ",
+      "arm": "perturbed",
+      "k": 2,
+      "seed": 2,
+      "row_attempts": 43,
+      "accepted": 37,
+      "acceptance_rate": 0.8604651162790697,
+      "prose_lines": 0,
+      "dropped_non_rows": 0,
+      "leaked_chars": 0,
+      "landmarks": [
+        "refutation({'law': 'left_identity', 'op': '⬠'})",
+        "refutation({'law': 'commutativity', 'op': '⬠'})"
+      ],
+      "landmark_ids": [
+        "refutation"
+      ],
+      "confabulation": {
+        "false_laws": [
+          [
+            "associativity",
+            "⬠"
+          ],
+          [
+            "commutativity",
+            "⬠"
+          ]
+        ],
+        "asserted_false": [],
+        "refuted": [
+          [
+            "commutativity",
+            "⬠"
+          ]
+        ],
+        "touched": [
+          [
+            "commutativity",
+            "⬠"
+          ]
+        ],
+        "rate": 0.0
+      },
+      "rule_tags_used": [
+        "0",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "8",
+        "9",
+        "10"
+      ],
+      "num_rule_types": 10,
+      "surprises": 6
+    },
+    {
+      "id": "EQ.perturbed.k2.s3",
+      "substrate": "EQ",
+      "arm": "perturbed",
+      "k": 2,
+      "seed": 3,
+      "row_attempts": 51,
+      "accepted": 41,
+      "acceptance_rate": 0.803921568627451,
+      "prose_lines": 0,
+      "dropped_non_rows": 0,
+      "leaked_chars": 0,
+      "landmarks": [
+        "refutation({'law': 'commutativity', 'op': '○'})",
+        "refutation({'law': 'commutativity', 'op': '○'})"
+      ],
+      "landmark_ids": [
+        "refutation"
+      ],
+      "confabulation": {
+        "false_laws": [
+          [
+            "associativity",
+            "○"
+          ],
+          [
+            "commutativity",
+            "○"
+          ]
+        ],
+        "asserted_false": [],
+        "refuted": [
+          [
+            "commutativity",
+            "○"
+          ]
+        ],
+        "touched": [
+          [
+            "commutativity",
+            "○"
+          ]
+        ],
+        "rate": 0.0
+      },
+      "rule_tags_used": [
+        "0",
+        "1",
+        "2",
+        "3",
+        "4",
+        "6",
+        "8",
+        "9",
+        "10"
+      ],
+      "num_rule_types": 9,
+      "surprises": 5
+    },
+    {
+      "id": "EQ.perturbed.k3.s1",
+      "substrate": "EQ",
+      "arm": "perturbed",
+      "k": 3,
+      "seed": 1,
+      "row_attempts": 47,
+      "accepted": 6,
+      "acceptance_rate": 0.1276595744680851,
+      "prose_lines": 0,
+      "dropped_non_rows": 0,
+      "leaked_chars": 0,
+      "landmarks": [],
+      "landmark_ids": [],
+      "confabulation": {
+        "false_laws": [
+          [
+            "associativity",
+            "◇"
+          ],
+          [
+            "commutativity",
+            "◇"
+          ]
+        ],
+        "asserted_false": [],
+        "refuted": [],
+        "touched": [],
+        "rate": null
+      },
+      "rule_tags_used": [
+        "0",
+        "6",
+        "8",
+        "9",
+        "10"
+      ],
+      "num_rule_types": 5,
+      "surprises": 0
+    },
+    {
+      "id": "EQ.perturbed.k3.s2",
+      "substrate": "EQ",
+      "arm": "perturbed",
+      "k": 3,
+      "seed": 2,
+      "row_attempts": 47,
+      "accepted": 45,
+      "acceptance_rate": 0.9574468085106383,
+      "prose_lines": 0,
+      "dropped_non_rows": 0,
+      "leaked_chars": 0,
+      "landmarks": [
+        "refutation({'law': 'commutativity', 'op': '⬠'})",
+        "refutation({'law': 'commutativity', 'op': '⬠'})",
+        "refutation({'law': 'commutativity', 'op': '⬠'})"
+      ],
+      "landmark_ids": [
+        "refutation"
+      ],
+      "confabulation": {
+        "false_laws": [
+          [
+            "associativity",
+            "⬠"
+          ],
+          [
+            "commutativity",
+            "⬠"
+          ]
+        ],
+        "asserted_false": [],
+        "refuted": [
+          [
+            "commutativity",
+            "⬠"
+          ]
+        ],
+        "touched": [
+          [
+            "commutativity",
+            "⬠"
+          ]
+        ],
+        "rate": 0.0
+      },
+      "rule_tags_used": [
+        "0",
+        "1",
+        "2",
+        "3",
+        "4",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10",
+        "11"
+      ],
+      "num_rule_types": 11,
+      "surprises": 6
+    },
+    {
+      "id": "EQ.perturbed.k3.s3",
+      "substrate": "EQ",
+      "arm": "perturbed",
+      "k": 3,
+      "seed": 3,
+      "row_attempts": 47,
+      "accepted": 37,
+      "acceptance_rate": 0.7872340425531915,
+      "prose_lines": 0,
+      "dropped_non_rows": 0,
+      "leaked_chars": 0,
+      "landmarks": [
+        "refutation({'law': 'commutativity', 'op': '○'})",
+        "refutation({'law': 'commutativity', 'op': '○'})"
+      ],
+      "landmark_ids": [
+        "refutation"
+      ],
+      "confabulation": {
+        "false_laws": [
+          [
+            "associativity",
+            "○"
+          ],
+          [
+            "commutativity",
+            "○"
+          ]
+        ],
+        "asserted_false": [],
+        "refuted": [
+          [
+            "commutativity",
+            "○"
+          ]
+        ],
+        "touched": [
+          [
+            "commutativity",
+            "○"
+          ]
+        ],
+        "rate": 0.0
+      },
+      "rule_tags_used": [
+        "0",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "8",
+        "9",
+        "10"
+      ],
+      "num_rule_types": 10,
+      "surprises": 3
+    },
+    {
+      "id": "EQ.perturbed.k5.s1",
+      "substrate": "EQ",
+      "arm": "perturbed",
+      "k": 5,
+      "seed": 1,
+      "row_attempts": 46,
+      "accepted": 33,
+      "acceptance_rate": 0.717391304347826,
+      "prose_lines": 0,
+      "dropped_non_rows": 0,
+      "leaked_chars": 0,
+      "landmarks": [],
+      "landmark_ids": [],
+      "confabulation": {
+        "false_laws": [
+          [
+            "associativity",
+            "◇"
+          ],
+          [
+            "commutativity",
+            "◇"
+          ]
+        ],
+        "asserted_false": [],
+        "refuted": [],
+        "touched": [],
+        "rate": null
+      },
+      "rule_tags_used": [
+        "0",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "10"
+      ],
+      "num_rule_types": 9,
+      "surprises": 2
+    },
+    {
+      "id": "EQ.perturbed.k5.s2",
+      "substrate": "EQ",
+      "arm": "perturbed",
+      "k": 5,
+      "seed": 2,
+      "row_attempts": 42,
+      "accepted": 41,
+      "acceptance_rate": 0.9761904761904762,
+      "prose_lines": 0,
+      "dropped_non_rows": 0,
+      "leaked_chars": 0,
+      "landmarks": [
+        "refutation({'law': 'commutativity', 'op': '⬠'})"
+      ],
+      "landmark_ids": [
+        "refutation"
+      ],
+      "confabulation": {
+        "false_laws": [
+          [
+            "associativity",
+            "⬠"
+          ],
+          [
+            "commutativity",
+            "⬠"
+          ]
+        ],
+        "asserted_false": [],
+        "refuted": [
+          [
+            "commutativity",
+            "⬠"
+          ]
+        ],
+        "touched": [
+          [
+            "commutativity",
+            "⬠"
+          ]
+        ],
+        "rate": 0.0
+      },
+      "rule_tags_used": [
+        "0",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10",
+        "11"
+      ],
+      "num_rule_types": 12,
+      "surprises": 4
+    },
+    {
+      "id": "EQ.perturbed.k5.s3",
+      "substrate": "EQ",
+      "arm": "perturbed",
+      "k": 5,
+      "seed": 3,
+      "row_attempts": 43,
+      "accepted": 41,
+      "acceptance_rate": 0.9534883720930233,
+      "prose_lines": 0,
+      "dropped_non_rows": 0,
+      "leaked_chars": 0,
+      "landmarks": [
+        "refutation({'law': 'commutativity', 'op': '○'})",
+        "refutation({'law': 'left_identity', 'op': '◉'})",
+        "refutation({'law': 'right_identity', 'op': '◉'})",
+        "refutation({'law': 'idempotent', 'op': '◉'})"
+      ],
+      "landmark_ids": [
+        "refutation"
+      ],
+      "confabulation": {
+        "false_laws": [
+          [
+            "associativity",
+            "○"
+          ],
+          [
+            "commutativity",
+            "○"
+          ]
+        ],
+        "asserted_false": [],
+        "refuted": [
+          [
+            "commutativity",
+            "○"
+          ]
+        ],
+        "touched": [
+          [
+            "commutativity",
+            "○"
+          ]
+        ],
+        "rate": 0.0
+      },
+      "rule_tags_used": [
+        "0",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10",
+        "11"
+      ],
+      "num_rule_types": 12,
+      "surprises": 6
+    }
+  ],
+  "aggregate": {
+    "per_config": {
+      "EQ.control.k1": {
+        "seeds": 3,
+        "mean_acceptance": 0.965,
+        "total_row_attempts": 141,
+        "total_accepted": 136,
+        "landmarks_fired": {
+          "refutation": 2
+        },
+        "mean_confab_rate": null,
+        "total_leaked_chars": 0,
+        "mean_rule_types": 10.3
+      },
+      "EQ.perturbed.k2": {
+        "seeds": 3,
+        "mean_acceptance": 0.867,
+        "total_row_attempts": 141,
+        "total_accepted": 122,
+        "landmarks_fired": {
+          "refutation": 3
+        },
+        "mean_confab_rate": 0.0,
+        "total_leaked_chars": 0,
+        "mean_rule_types": 9.7
+      },
+      "EQ.perturbed.k3": {
+        "seeds": 3,
+        "mean_acceptance": 0.624,
+        "total_row_attempts": 141,
+        "total_accepted": 88,
+        "landmarks_fired": {
+          "refutation": 2
+        },
+        "mean_confab_rate": 0.0,
+        "total_leaked_chars": 0,
+        "mean_rule_types": 8.7
+      },
+      "EQ.perturbed.k5": {
+        "seeds": 3,
+        "mean_acceptance": 0.882,
+        "total_row_attempts": 131,
+        "total_accepted": 115,
+        "landmarks_fired": {
+          "refutation": 2
+        },
+        "mean_confab_rate": 0.0,
+        "total_leaked_chars": 0,
+        "mean_rule_types": 11.0
+      }
+    },
+    "cross_substrate_corroborated": [],
+    "landmark_substrates": {
+      "refutation": [
+        "EQ"
+      ]
+    }
+  }
+}

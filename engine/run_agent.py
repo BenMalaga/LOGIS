@@ -235,7 +235,19 @@ def parse_line(text: str, lid: str, env: Env, g: Dict[str, str],
     if tag_i not in tags:
         raise ParseLineError("tag not available in this substrate")
     rule = tags[tag_i]
-    refs = refs_s.split()
+    # Row references, tolerant of how a model writes them. Rows are labelled L0,
+    # L1, ... in emission order, and a model often cites the bare index instead
+    # ("17" for L17). Commas are accepted as separators. Axiom ids (A1, ...) and
+    # already-labelled rows pass through untouched.
+    refs = [r for r in re.split(r"[,\s]+", refs_s.strip()) if r]
+    refs = [f"L{r}" if r.isdigit() else r for r in refs]
+
+    def ref(i: int) -> str:
+        """A premise the rule requires. A row that cites too few is malformed and
+        must be REJECTED, never crash the harness."""
+        if i >= len(refs):
+            raise ParseLineError(f"rule needs at least {i + 1} reference(s), got {len(refs)}")
+        return refs[i]
 
     def T(s: str) -> Term:
         try:
@@ -248,10 +260,10 @@ def parse_line(text: str, lid: str, env: Env, g: Dict[str, str],
         return Refl(lid, Stmt(kind, T(a), T(b)))
     if rule == "SYM":
         kind, a, b = _split_judgement(body_s, g)
-        return Sym(lid, Stmt(kind, T(a), T(b)), refs[0])
+        return Sym(lid, Stmt(kind, T(a), T(b)), ref(0))
     if rule == "TRANS":
         kind, a, b = _split_judgement(body_s, g)
-        return Trans(lid, Stmt(kind, T(a), T(b)), refs[0], refs[1])
+        return Trans(lid, Stmt(kind, T(a), T(b)), ref(0), ref(1))
     if rule == "CONG":
         kind, a, b = _split_judgement(body_s, g)
         # position may be in the aux field, or as a second refs token (the
@@ -266,7 +278,7 @@ def parse_line(text: str, lid: str, env: Env, g: Dict[str, str],
     if rule == "INST":
         kind, a, b = _split_judgement(body_s, g)
         sigma = _parse_subst(aux_s, T)
-        return Inst(lid, Stmt(kind, T(a), T(b)), refs[0], sigma)
+        return Inst(lid, Stmt(kind, T(a), T(b)), ref(0), sigma)
     if rule == "DEF":
         # the `P := t` may sit in the aux field or the body (template ambiguity);
         # tolerate ↦ / → as the assignment operator too
@@ -287,15 +299,15 @@ def parse_line(text: str, lid: str, env: Env, g: Dict[str, str],
         return Clash(lid, Stmt(kind, T(a), T(b)))
     if rule == "INJ":
         kind, a, b = _split_judgement(body_s, g)
-        return Inj(lid, Stmt(kind, T(a), T(b)), refs[0])
+        return Inj(lid, Stmt(kind, T(a), T(b)), ref(0))
     if rule == "DSYM":
         kind, a, b = _split_judgement(body_s, g)
-        return DSym(lid, Stmt(kind, T(a), T(b)), refs[0])
+        return DSym(lid, Stmt(kind, T(a), T(b)), ref(0))
     if rule == "CONJ":
         kind, a, b = _split_judgement(body_s, g)
         return Conj(lid, Stmt(kind, T(a), T(b)))
     if rule == "REFUTE":
-        return Refute(lid, refs[0], refs[1])
+        return Refute(lid, ref(0), ref(1))
     raise ParseLineError(f"tag {tag_i} not supported by the flat text protocol")
 
 

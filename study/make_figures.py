@@ -101,6 +101,46 @@ def fig_landmarks(agg, path):
     plt.close(fig)
 
 
+
+def fig_depth_curve(path):
+    """Acceptance against position in the derivation, pooled over the long runs."""
+    import collections
+    p = os.path.join(HERE, "depth_curve.json")
+    if not os.path.exists(p):
+        return
+    d = json.load(open(p))
+    agg = collections.defaultdict(collections.Counter)
+    for blocks in d["curves"].values():
+        for c in blocks:
+            agg[c["rows"]]["acc"] += c["accepted"]
+            agg[c["rows"]]["tot"] += c["total"]
+            agg[c["rows"]]["casc"] += c["cascade"]
+    order = sorted(agg, key=lambda s: int(s.split("-")[0]))
+    order = [b for b in order if agg[b]["tot"] >= 25]      # drop thin tail blocks
+    if not order:
+        return
+    raw = [agg[b]["acc"] / agg[b]["tot"] for b in order]
+    logic = [agg[b]["acc"] / max(1, agg[b]["tot"] - agg[b]["casc"]) for b in order]
+    x = list(range(len(order)))
+    fig, ax = plt.subplots(figsize=(8, 4.2))
+    ax.axvspan(-0.45, 0.45, color="#bbbbbb", alpha=0.4, zorder=0)
+    ax.plot(x, raw, "o-", color="#b5453a", label="raw", zorder=3)
+    ax.plot(x, logic, "s--", color="#4a7fb5",
+            label="excluding knock-on failures", zorder=3)
+    ax.annotate("what the\nshort runs saw", (0, 0.45), fontsize=8,
+                ha="center", va="center")
+    ax.set_xticks(x)
+    ax.set_xticklabels(order, rotation=40, ha="right", fontsize=8)
+    ax.set_xlabel("position in the derivation (row index)")
+    ax.set_ylabel("fraction accepted")
+    ax.set_ylim(0, 1.05)
+    ax.set_title("Sound derivation decays with depth")
+    ax.legend(fontsize=8)
+    fig.tight_layout()
+    fig.savefig(path, dpi=120)
+    plt.close(fig)
+
+
 def main():
     os.makedirs(FIG, exist_ok=True)
     data = json.load(open(os.path.join(HERE, "study_results.json")))
@@ -108,6 +148,7 @@ def main():
     fig_acceptance(agg, os.path.join(FIG, "acceptance_by_arm.png"))
     fig_control_vs_perturbed(agg, os.path.join(FIG, "control_vs_perturbed.png"), data["batches"])
     fig_landmarks(agg, os.path.join(FIG, "landmarks_by_arm.png"))
+    fig_depth_curve(os.path.join(FIG, "depth_curve.png"))
     print("wrote figures to", FIG)
 
 

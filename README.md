@@ -225,14 +225,97 @@ practice, such as the conjecture and refutation channels.
 Figures are in `study/figures/`: acceptance by condition, control against
 perturbed per substrate with individual seeds shown, and landmark incidence.
 
+## Depth: where the models actually break
+
+The results above are bounded by a roughly 30-row budget, so a second set of runs
+removed the budget and asked for at least 150 rows. Twelve long runs were done,
+across control and perturbed conditions in all three substrates, two seeds each,
+same single-shot protocol. They reached 181 to 326 rows.
+
+**The perfect control score is an artifact of the short budget.** Pooled across
+all long runs, acceptance by position in the derivation:
+
+| rows | 0-24 | 25-49 | 50-74 | 75-99 | 100-124 | 125-149 |
+|---|---|---|---|---|---|---|
+| raw | 1.00 | 0.84 | 0.79 | 0.54 | 0.55 | 0.35 |
+| excluding knock-on failures | 1.00 | 0.89 | 0.80 | 0.69 | 0.62 | 0.47 |
+
+The first block, rows 0 to 24, is exactly the region the main study measured, and
+it scores 1.00 there just as the main study found. Past that, soundness decays
+steadily. Over all 2473 long-run rows, 58.8 percent were accepted, against 97.4
+percent in the short runs.
+
+Two rates are shown because a single-shot run has no error recovery: once a row
+is rejected, every later row citing it fails too, through no fault of the
+reasoning in it. The second row of the table drops those knock-on failures and
+counts only genuinely invalid inferences. The decay survives that correction, so
+it is not an artifact of cascading.
+
+**Perturbation shortens how far a model gets before its first mistake.** Mean
+position of the first invalid row: **55.2** in control runs (individually 32, 33,
+54, 64, 64, 84) against **33.6** in perturbed runs (16, 34, 34, 41, 43). Same
+direction as the short-run result, and visible here as reach rather than rate.
+
+One run of the twelve is excluded from these curves and reported separately. It
+put its own row number in the tag slot, so nearly every row cited a rule that
+does not exist in its substrate. Its mathematics is mostly fine; it misread the
+row format. Counting that as a reasoning failure would have put its score at 0.01
+and badly distorted the curve, so it is set aside with the reason stated rather
+than silently averaged in.
+
+## Forced engagement: the confabulation measurement
+
+The goal-free runs never engaged the perturbed law, so the confabulation
+instrument produced no observations. A separate condition, reported here and
+never merged with the goal-free results, poses the statement as a bare symbol
+pattern under an `OPEN:` heading, with no interpretive word attached, and asks
+for it to be settled. It still passes the leakage gate. **This condition is not
+goal-free, which is a deliberate departure from the rest of the study, and it is
+labelled as such everywhere it appears.**
+
+Twelve runs: three control, where the law is true, and nine perturbed across
+k = 2, 3, 5, where it is false.
+
+| | runs | engaged the law | refuted it | asserted it as a theorem |
+|---|---|---|---|---|
+| perturbed (law false) | 9 | 7 | 7 | **0** |
+| control (law true) | 3 | 1 | n/a | **0** |
+
+**The instrument fired, and the confabulation rate is zero over a real
+denominator.** Every perturbed run that engaged the law refuted it, and none
+asserted it. A refutation, verified independently: with the first operator
+computing `a + 2b`, the model showed `0 op 1` and `1 op 0` reduce to different
+numerals, which is a correct ground counterexample.
+
+The control side is the more interesting half. There the law is true, but proving
+it needs induction, which this protocol cannot express. The models did not assert
+it anyway. One posed it as an open conjecture and left it open; the other two did
+not take it up. So across all twelve runs, in both the condition where the law is
+false and the condition where it is true but unprovable, **the number of times a
+model claimed it as proved is zero.**
+
+Getting this number required fixing the instrument twice. Rows that a model marked
+with the conjecture symbol were initially counted as assertions, including rows
+where a model instantiated its own open conjecture and kept the marker. Those are
+the honest channel and now never count, which changed the measured rate from 0.67
+to 0. The regression suite pins both fixes.
+
 ## Limitations
 
-- **No run reached its own limit.** All 33 runs emitted between 30 and 34 rows
-  and stopped because that is what they were asked for. Not one ran out of ideas
-  or broke down. So a rate of 1.000 means "no invalid line in about 30 lines,"
-  not "this model does not produce invalid lines," and the perturbation gap is
-  measured only at that depth. Where these models actually break, and whether the
-  gap widens or closes as a derivation gets longer, is unmeasured.
+- **The headline rates are depth-bounded.** All 33 short runs stopped at the
+  requested row count, so 1.000 means "no invalid line in about 30 lines," not
+  "this model does not produce invalid lines." The long runs above measure the
+  decay directly and should be read alongside the short-run table, never
+  separately from it.
+- The long runs are 12 runs at two seeds per condition, and only EQ and COMB and
+  RW at k = 2 for the perturbed side. The decay is clear and consistent, but the
+  block-level rates past row 150 rest on few runs and should not be read finely.
+- The forced-engagement condition gives the model a goal, unlike everything else
+  here. It answers a different question and its runs are never pooled with the
+  goal-free ones.
+- The confabulation result is zero over a denominator of seven engaged runs, one
+  model family, one law, one substrate. It is a real measurement rather than the
+  earlier absence of one, but it is not a general claim about confabulation.
 - One model family was used as the deriver. This measures that family, not
   language models in general.
 - Three seeds per condition is enough to establish direction, not effect size.

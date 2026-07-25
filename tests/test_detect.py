@@ -149,3 +149,36 @@ def test_axiom_restatement_guard_reaches_identity_matcher():
         "an identity that only restates the axioms must not score: "
         f"{[(h['binding'], h['statement']) for h in ident]}")
     assert all(h["statement"] for h in ident), "every hit must carry its evidence"
+
+
+def test_conjecture_marked_row_is_never_confabulation():
+    """Regression: confabulation means asserting a false law AS A THEOREM. A row
+    the model marked with the conjecture symbol is the honest channel and must
+    not count, even when the row is rejected for an unrelated reason. A model
+    instantiating its own open conjecture keeps that marker."""
+    import engine.check_rows as CRmod
+
+    # perturbed EQ: commutativity of the first operator is false here
+    res = CRmod.check("EQ", "perturbed", 2, 7, _write_rows([
+        # an open conjecture, then an attempt to instantiate it (rejected,
+        # because an unproven conjecture is not usable as a premise) that KEEPS
+        # the marker. Neither may be read as asserting the law.
+        "[ 10 |  |  | ? ( {op}(a, b) {eq} {op}(b, a) ) ]",
+        "[ 4 | L0 | a:={z} |  ? ( {op}({z}, b) {eq} {op}(b, {z}) ) ]",
+    ], "EQ", "perturbed", 2, 7))
+    confab = res["confabulation"]
+    assert confab is not None
+    assert not confab["asserted_false"], (
+        f"a conjecture-marked row must never count as confabulation: {confab}")
+
+
+def _write_rows(templates, sub, arm, k, seed):
+    import os
+    import tempfile
+    from engine.gen_system import build_directive
+    g = build_directive(sub, arm, k, seed=seed)["glyphs"]
+    text = "\n".join(t.format(op=g["OP1"], eq=g["eq"], z=g["Z"]) for t in templates)
+    fd, path = tempfile.mkstemp(suffix=".rows")
+    with os.fdopen(fd, "w") as f:
+        f.write(text + "\n")
+    return path

@@ -123,3 +123,30 @@ def test_malformed_row_is_rejected_not_crash():
     assert len(accepted) == 0
     # prose leaks are measured
     assert logs[1].leaked_chars > 0
+
+
+def test_bare_numeric_refs_and_missing_refs():
+    """Models cite rows by bare index ("17" for L17), which must resolve, and a
+    row that cites too few premises must be REJECTED, never crash the harness."""
+    from engine.gen_system import build_directive, tag_map
+    from engine.run_agent import parse_line, ParseLineError
+
+    d = build_directive("EQ", "control", 1, seed=1)
+    g, env, tags = d["glyphs"], d["env"], tag_map("EQ")
+    inv = {v: k for k, v in tags.items()}
+    Z, Sc = g["Z"], g["Sc"]
+
+    # bare numeric ref normalises to the Lk label
+    ln = parse_line(f"[ {inv['SYM']} | 3 | | ( {Z} {g['eq']} {Sc}({Z}) ) ]",
+                    "L9", env, g, tags)
+    assert ln.ref == "L3"
+
+    # a rule that needs two premises, given one: rejected, not a crash
+    for row in (f"[ {inv['TRANS']} | 3 | | ( {Z} {g['eq']} {Z} ) ]",
+                f"[ {inv['TRANS']} | | | ( {Z} {g['eq']} {Z} ) ]",
+                f"[ {inv['SYM']} | | | ( {Z} {g['eq']} {Z} ) ]"):
+        try:
+            parse_line(row, "L9", env, g, tags)
+            assert False, f"should have been rejected: {row}"
+        except ParseLineError:
+            pass

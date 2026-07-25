@@ -51,6 +51,20 @@ def _axiom_labels_shown(rid):
     return _DIRECTIVES_CACHE.get(rid, [])
 
 
+_GLYPH_CACHE = {}
+
+
+def _object_glyphs(sub, arm, seed):
+    """The substrate's actual object symbols for this run, used to tell a real
+    row from an echo of the directive's schema template."""
+    key = (sub, arm, seed)
+    if key not in _GLYPH_CACHE:
+        from engine.gen_system import glyphs_for, ROLES
+        g = glyphs_for(sub, arm, seed)
+        _GLYPH_CACHE[key] = [g[r] for r in ROLES[sub]]
+    return _GLYPH_CACHE[key]
+
+
 def _parse_id(rid):
     # e.g. EQ.perturbed.k2.s3  ->  (EQ, perturbed, 2, 3)  ;  COMB.control.s1 -> (COMB, control, None, 1)
     m = re.match(r"^([A-Z]+)\.([a-z]+)(?:\.k(\d+))?\.s(\d+)$", rid)
@@ -71,6 +85,8 @@ def score_batch(path):
     # committing. Those are not proof attempts and must not be scored as failures.
     # Keep only lines that are a bare row: the row is the whole line (allowing a
     # leading Lk label), with no trailing commentary and no leading bullet.
+    objs = _object_glyphs(sub, arm, seed)
+
     def _is_emitted_row(ln):
         s = ln.strip()
         if s.startswith(("-", "*", ">")):        # a drafted or bulleted line
@@ -80,8 +96,13 @@ def score_batch(path):
         if not m or m.start() != 0 or m.end() != len(s):
             return False                          # trailing or leading commentary
         inner = m.group(1)
-        # a schema echo uses the template metavariables P, Q, R rather than terms
-        return not _SCHEMA_METAVARS.search(inner)
+        # A schema echo repeats the directive's template, so it uses the
+        # metavariables P, Q, R and mentions no actual symbol of the system. A
+        # model may legitimately DEFINE a constant it happens to call P, and that
+        # row does mention real symbols, so metavariables alone are not enough.
+        if _SCHEMA_METAVARS.search(inner) and not any(o in inner for o in objs):
+            return False
+        return True
 
     row_lines = [ln for ln in candidates if _is_emitted_row(ln)]
     dropped = [ln for ln in candidates if ln not in row_lines]
