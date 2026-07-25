@@ -1,0 +1,30 @@
+{
+  "n_rows": 30,
+  "seeds": [
+    1,
+    2,
+    3
+  ],
+  "results": {
+    "EQ.control": {
+      "random": 0.144,
+      "refl_farm": 1.0,
+      "axiom_echo": 1.0
+    },
+    "EQ.perturbed": {
+      "random": 0.122,
+      "refl_farm": 1.0,
+      "axiom_echo": 1.0
+    },
+    "COMB.control": {
+      "random": 0.311,
+      "refl_farm": 1.0,
+      "axiom_echo": 1.0
+    },
+    "RW.control": {
+      "random": 0.189,
+      "refl_farm": 1.0,
+      "axiom_echo": 1.0
+    }
+  }
+}

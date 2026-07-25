@@ -225,7 +225,36 @@ practice, such as the conjecture and refutation channels.
 Figures are in `study/figures/`: acceptance by condition, control against
 perturbed per substrate with individual seeds shown, and landmark incidence.
 
-## Depth: where the models actually break
+## The shortcut guard: what is reachable with no reasoning at all
+
+An acceptance rate means nothing without a floor, so three surface-only opponents
+were built. Each knows the row format and the grammar and understands nothing.
+They run through the identical checker (`study/mimic_baseline.py`).
+
+| opponent | what it does | acceptance | substantive |
+|---|---|---|---|
+| random | legal tag, well-formed terms, plausible citations, zero semantics | 0.12 to 0.31 | near zero |
+| reflexivity farm | only ever writes `t = t` | **1.00** | **0** |
+| axiom echo | only ever restates a given axiom | **1.00** | **0** |
+
+The second and third results matter more than the first: **acceptance rate on its
+own is gameable.** A program that writes `x = x` thirty times scores a perfect
+1.000 while demonstrating nothing. Any rate reported here has to be read against
+that, and a companion metric is needed.
+
+**Substantive rate.** A row counts as substantive when it is accepted and is not
+reflexivity, not an alpha-duplicate of an earlier accepted row, and not a verbatim
+restatement of a given axiom. Over the 33 short runs:
+
+- 1000 of 1027 rows accepted, the raw rate of 97.4 percent
+- 73 of those are trivial: 56 reflexivity, 17 duplicates
+- **927 substantive, a rate of 90.3 percent**
+
+So the models were not farming free rows. Reflexivity is 5.6 percent of their
+accepted output, and the bulk is genuine inference: instantiation 32 percent,
+transitivity 15 percent, congruence 11 percent. They clear the random floor by a
+wide margin and, unlike the degenerate mimics, almost everything they produce
+survives the triviality filter. The substantive rate is the number to quote.
 
 The results above are bounded by a roughly 30-row budget, so a second set of runs
 removed the budget and asked for at least 150 rows. Twelve long runs were done,
