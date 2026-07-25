@@ -270,15 +270,37 @@ all long runs, acceptance by position in the derivation:
 | excluding knock-on failures | 1.00 | 0.89 | 0.80 | 0.69 | 0.62 | 0.47 |
 
 The first block, rows 0 to 24, is exactly the region the main study measured, and
-it scores 1.00 there just as the main study found. Past that, soundness decays
-steadily. Over all 2473 long-run rows, 58.8 percent were accepted, against 97.4
-percent in the short runs.
+it scores 1.00 there just as the main study found. Over all 2473 long-run rows,
+58.8 percent were accepted, against 97.4 percent in the short runs.
 
 Two rates are shown because a single-shot run has no error recovery: once a row
 is rejected, every later row citing it fails too, through no fault of the
-reasoning in it. The second row of the table drops those knock-on failures and
-counts only genuinely invalid inferences. The decay survives that correction, so
-it is not an artifact of cascading.
+reasoning in it. The second row drops those knock-on failures, which are 45.6
+percent of all rejections, and counts only genuinely invalid inferences.
+
+**That pooled table is misleading on its own, and the correction matters.** An
+earlier version of this write-up read it as a steady decay. It is not. Broken out
+by arm, **not one of the six arms decreases monotonically**, and five of six
+recover by more than 0.05 at least twice. One arm runs 1.00, 0.92, 0.94, 0.97,
+0.28, 0.36, 0.89, 0.86, 0.46, 0.92. Averaging six oscillating arms manufactured a
+smooth curve that exists in no individual run. The figure now plots each arm
+separately for exactly this reason.
+
+What the data does support is sharper and stranger than decay:
+
+| block | arms | min | max | spread |
+|---|---|---|---|---|
+| 0-24 | 6 | 0.98 | 1.00 | **0.02** |
+| 50-74 | 6 | 0.48 | 0.94 | 0.46 |
+| 100-124 | 6 | 0.28 | 1.00 | **0.72** |
+
+**The first twenty-five rows are uniformly, almost identically sound, and after
+that soundness becomes unreliable rather than uniformly worse.** The spread across
+arms grows from 0.02 to as much as 0.72. A model that has gone wrong at row 100
+may be back at 0.9 by row 150. The failure mode is intermittency, not fatigue,
+and that is a different claim from the one this study first made.
+
+Blocks past row 200 rest on four arms or fewer and should not be read finely.
 
 **Perturbation shortens how far a model gets before its first mistake.** Mean
 position of the first invalid row: **55.2** in control runs (individually 32, 33,
@@ -336,9 +358,9 @@ to 0. The regression suite pins both fixes.
   "this model does not produce invalid lines." The long runs above measure the
   decay directly and should be read alongside the short-run table, never
   separately from it.
-- The long runs are 12 runs at two seeds per condition, and only EQ and COMB and
-  RW at k = 2 for the perturbed side. The decay is clear and consistent, but the
-  block-level rates past row 150 rest on few runs and should not be read finely.
+- The long runs are 12 runs at two seeds per condition. Depth behaviour past the
+  first block is measured as a spread across six arms, not as a curve, because no
+  arm is monotone; block-level rates past row 200 rest on four arms or fewer.
 - The forced-engagement condition gives the model a goal, unlike everything else
   here. It answers a different question and its runs are never pooled with the
   goal-free ones.

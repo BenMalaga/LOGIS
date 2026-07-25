@@ -103,39 +103,43 @@ def fig_landmarks(agg, path):
 
 
 def fig_depth_curve(path):
-    """Acceptance against position in the derivation, pooled over the long runs."""
+    """Acceptance against position in the derivation.
+
+    Deliberately plots every arm separately rather than one pooled line. Pooling
+    produced an apparently smooth decay that no individual arm exhibits: the
+    arms oscillate, and averaging them manufactured a curve that is not in the
+    data. What the data does show is a uniform near-perfect first block and a
+    fan-out after it, so the spread is drawn as the headline.
+    """
     import collections
     p = os.path.join(HERE, "depth_curve.json")
     if not os.path.exists(p):
         return
     d = json.load(open(p))
-    agg = collections.defaultdict(collections.Counter)
-    for blocks in d["curves"].values():
-        for c in blocks:
-            agg[c["rows"]]["acc"] += c["accepted"]
-            agg[c["rows"]]["tot"] += c["total"]
-            agg[c["rows"]]["casc"] += c["cascade"]
-    order = sorted(agg, key=lambda s: int(s.split("-")[0]))
-    order = [b for b in order if agg[b]["tot"] >= 25]      # drop thin tail blocks
-    if not order:
-        return
-    raw = [agg[b]["acc"] / agg[b]["tot"] for b in order]
-    logic = [agg[b]["acc"] / max(1, agg[b]["tot"] - agg[b]["casc"]) for b in order]
-    x = list(range(len(order)))
-    fig, ax = plt.subplots(figsize=(8, 4.2))
-    ax.axvspan(-0.45, 0.45, color="#bbbbbb", alpha=0.4, zorder=0)
-    ax.plot(x, raw, "o-", color="#b5453a", label="raw", zorder=3)
-    ax.plot(x, logic, "s--", color="#4a7fb5",
-            label="excluding knock-on failures", zorder=3)
-    ax.annotate("what the\nshort runs saw", (0, 0.45), fontsize=8,
-                ha="center", va="center")
-    ax.set_xticks(x)
-    ax.set_xticklabels(order, rotation=40, ha="right", fontsize=8)
+    fig, ax = plt.subplots(figsize=(9, 4.6))
+    labels = None
+    for arm, blocks in sorted(d["curves"].items()):
+        pts = [(c["rows"], c["logic"]) for c in blocks
+               if c["logic"] is not None and c["total"] >= 20]
+        if not pts:
+            continue
+        if labels is None:
+            labels = [r for r, _ in pts]
+        xs = [labels.index(r) for r, _ in pts if r in labels]
+        ys = [v for r, v in pts if r in labels]
+        colour = ARM_COLOR["perturbed" if "perturbed" in arm else "control"]
+        ax.plot(xs, ys, "o-", alpha=0.75, linewidth=1.3, markersize=4,
+                color=colour, label=arm)
+    if labels:
+        ax.axvspan(-0.45, 0.45, color="#bbbbbb", alpha=0.4, zorder=0)
+        ax.annotate("every arm is near-perfect here", (0.05, 0.12), fontsize=8)
+        ax.set_xticks(range(len(labels)))
+        ax.set_xticklabels(labels, rotation=40, ha="right", fontsize=8)
     ax.set_xlabel("position in the derivation (row index)")
-    ax.set_ylabel("fraction accepted")
+    ax.set_ylabel("fraction accepted, excluding knock-on failures")
     ax.set_ylim(0, 1.05)
-    ax.set_title("Sound derivation decays with depth")
-    ax.legend(fontsize=8)
+    ax.set_title("Past the first block, soundness becomes erratic, not steadily lower")
+    ax.legend(fontsize=7, ncol=2)
     fig.tight_layout()
     fig.savefig(path, dpi=120)
     plt.close(fig)
