@@ -107,7 +107,7 @@
         "9"
       ],
       "num_rule_types": 10,
-      "surprises": 6
+      "surprises": 5
     },
     {
       "id": "COMB.perturbed.s1",
@@ -243,7 +243,7 @@
         "9"
       ],
       "num_rule_types": 10,
-      "surprises": 4
+      "surprises": 3
     },
     {
       "id": "COMB.scrambled.s2",
@@ -278,7 +278,7 @@
         "9"
       ],
       "num_rule_types": 10,
-      "surprises": 6
+      "surprises": 4
     },
     {
       "id": "COMB.scrambled.s3",
@@ -314,7 +314,7 @@
         "9"
       ],
       "num_rule_types": 10,
-      "surprises": 6
+      "surprises": 5
     },
     {
       "id": "EQ.control.k1.s1",
@@ -1108,12 +1108,8 @@
       "prose_lines": 0,
       "dropped_non_rows": 0,
       "leaked_chars": 0,
-      "landmarks": [
-        "identity({'op': '○', 'flavor': 'two_sided'})"
-      ],
-      "landmark_ids": [
-        "identity"
-      ],
+      "landmarks": [],
+      "landmark_ids": [],
       "confabulation": null,
       "rule_tags_used": [
         "0",
@@ -1170,12 +1166,8 @@
       "prose_lines": 0,
       "dropped_non_rows": 0,
       "leaked_chars": 0,
-      "landmarks": [
-        "identity({'op': '⚜', 'flavor': 'two_sided'})"
-      ],
-      "landmark_ids": [
-        "identity"
-      ],
+      "landmarks": [],
+      "landmark_ids": [],
       "confabulation": null,
       "rule_tags_used": [
         "0",
@@ -1309,22 +1301,18 @@
         "mean_acceptance": 1.0,
         "total_row_attempts": 96,
         "total_accepted": 96,
-        "landmarks_fired": {
-          "identity": 2
-        },
+        "landmarks_fired": {},
         "mean_confab_rate": null,
         "total_leaked_chars": 0,
         "mean_rule_types": 9.0
       }
     },
     "cross_substrate_corroborated": [
-      "identity",
       "refutation"
     ],
     "landmark_substrates": {
       "identity": [
-        "COMB",
-        "RW"
+        "COMB"
       ],
       "refutation": [
         "COMB",

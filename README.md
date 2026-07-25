@@ -191,17 +191,32 @@ Given no goal, the models spent their row budget deriving identities involving t
 operators they were given rather than probing the classical laws. Making this
 instrument fire needs longer runs or a different, still goal-free, elicitation.
 
-**Two concepts cleared the corroboration bar, with caveats worth stating.**
-`identity` fired in COMB and RW, and `refutation` fired in COMB and EQ. Neither is
-as strong as the raw count suggests. The COMB identity is a genuine derivation
-(one run derives `SKK z = z` in five steps from the axioms), but the RW identity
-rows are alpha-variants of that condition's own axioms, and the axiom-restatement
-guard described above does not reach them because the identity matcher reports its
-hits without an attached statement to compare. The refutation hits are similarly
-thin: one COMB row triggers three separate law matches at once, and the single EQ
-refutation refutes a statement that is not a classical law in the first place. The
-corroboration bookkeeping is correct and the guard is not, which is the more
-useful finding.
+**No concept cleanly cleared the cross-substrate bar.** An earlier version of this
+write-up reported two. That was wrong, and the reason is worth recording: the
+axiom-restatement guard could not see hits from the `identity` and `pairing`
+matchers, because those matchers reported a hit without attaching the statements
+it rested on. Once the matchers carry their evidence and the guard drops a hit
+only when *every* supporting statement is an axiom, the abstract-rewriting
+`identity` hits disappear. They were restatements of that condition's own axioms.
+`identity` then fires in one substrate only, which by this study's own rule makes
+it encoding-specific rather than corroborated.
+
+What remains is one genuine result and one weak one. The genuine one:
+
+**A left identity for application was derived in every COMB condition.** It
+appears in control, scrambled, and perturbed runs, under six different glyphs
+across seeds (`@`, `◎`, `⚜`, `◉`, `◇`, `✦`), and it is derived rather than given.
+The model repeatedly reconstructs the same structural fact about the system no
+matter what the symbol looks like, and even when the combinator rule has been
+swapped underneath it. That is a robustness result about one substrate, and it is
+the strongest emergence signal in the study.
+
+The weak one is `refutation`, which technically fires in two substrates but should
+not be leaned on. One COMB row triggers three law matches at once, because a single
+disequality can refute left identity, right identity, and idempotence
+simultaneously, and each is scored at the ontology's highest weight. The single EQ
+refutation refutes a statement that is not a classical law to begin with. The
+bookkeeping is correct; the thing it counts is thin.
 
 **Rule coverage.** Across the 33 runs the models used every one of the twelve
 available inference rules, including the ones with no analogue in ordinary

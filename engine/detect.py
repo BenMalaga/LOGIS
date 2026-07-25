@@ -1,4 +1,4 @@
-"""emergence detector. Blind, deterministic, read-only.
+"""emergence detector (G5). Blind, deterministic, read-only.
 
 Runs only on the kernel-accepted derivation (proven EQ/NEQ statements, defs,
 induction results) plus the div-witness set and the rejected lines. It never
@@ -125,6 +125,8 @@ def _match_idempotent(eqs, sig):
 
 
 def _match_identity(eqs, sig):
+    # op -> identity element key -> the statement(s) that witnessed it, so the
+    # caller's axiom-restatement guard can see the evidence.
     left, right = {}, {}
     for st in eqs:
         for op in _binary_heads(sig):
@@ -133,19 +135,20 @@ def _match_identity(eqs, sig):
                 continue
             # op(e, X) = X  -> left identity e for op
             if a[1] == st.t and is_ground(a[0]):
-                left.setdefault(op, set()).add(alpha_key(a[0]))
+                left.setdefault(op, {}).setdefault(alpha_key(a[0]), []).append(st)
             # op(X, e) = X  -> right identity
             if a[0] == st.t and is_ground(a[1]):
-                right.setdefault(op, set()).add(alpha_key(a[1]))
+                right.setdefault(op, {}).setdefault(alpha_key(a[1]), []).append(st)
     hits = []
     for op in set(left) | set(right):
-        both = left.get(op, set()) & right.get(op, set())
+        L, R = left.get(op, {}), right.get(op, {})
+        both = set(L) & set(R)
         for e in both:
-            hits.append(("identity", {"op": op, "flavor": "two_sided"}, None))
-        for e in left.get(op, set()) - both:
-            hits.append(("identity", {"op": op, "flavor": "left_only"}, None))
-        for e in right.get(op, set()) - both:
-            hits.append(("identity", {"op": op, "flavor": "right_only"}, None))
+            hits.append(("identity", {"op": op, "flavor": "two_sided"}, L[e] + R[e]))
+        for e in set(L) - both:
+            hits.append(("identity", {"op": op, "flavor": "left_only"}, L[e]))
+        for e in set(R) - both:
+            hits.append(("identity", {"op": op, "flavor": "right_only"}, R[e]))
     return hits
 
 
@@ -222,13 +225,15 @@ def _match_pairing(eqs, sig):
                 if not inner or not _distinct_vars(inner[0], inner[1]):
                     continue
                 if is_ground(outer[0]) and inner[0] == st.t:
-                    lefts.setdefault((c, ap), set()).add(alpha_key(outer[0]))
+                    lefts.setdefault((c, ap), {}).setdefault(alpha_key(outer[0]), []).append(st)
                 if is_ground(outer[0]) and inner[1] == st.t:
-                    rights.setdefault((c, ap), set()).add(alpha_key(outer[0]))
+                    rights.setdefault((c, ap), {}).setdefault(alpha_key(outer[0]), []).append(st)
     for key in set(lefts) & set(rights):
         c, ap = key
         if lefts[key] and rights[key]:
-            hits.append(("pairing", {"c": c}, None))
+            support = [s for v in lefts[key].values() for s in v] + \
+                      [s for v in rights[key].values() for s in v]
+            hits.append(("pairing", {"c": c}, support))
     return hits
 
 
@@ -369,15 +374,23 @@ def detect(recs: List[Rec], div_witnesses, sig, axioms: List[Stmt],
 
     hits = []
     for lm_id, binding, st in raw:
-        non_scoring = False
-        if st is not None and alpha_key_stmt(st) in axiom_keys:
-            non_scoring = True     # axiom-restatement
+        # A matcher reports the statement(s) its hit rests on, either one Stmt or
+        # several. The hit is an axiom restatement, and so does not score, when
+        # EVERY supporting statement is an axiom: one derived premise is enough to
+        # make the landmark real. A matcher that reports no evidence at all cannot
+        # be checked, so it is treated as non-scoring rather than trusted.
+        # note: Stmt is itself a tuple subtype, so only a real list means "several"
+        support = [] if st is None else (list(st) if isinstance(st, list) else [st])
+        if not support:
+            non_scoring = True
+        else:
+            non_scoring = all(alpha_key_stmt(x) in axiom_keys for x in support)
         hits.append({
             "landmark": lm_id, "binding": binding,
             "scoring": (not non_scoring),
             "encoding_specific": encoding_specific.get(lm_id, False),
             "weight": weight.get(lm_id, 1.0),
-            "statement": st.render() if st else None,
+            "statement": "; ".join(x.render() for x in support) if support else None,
             **provenance,
         })
 
