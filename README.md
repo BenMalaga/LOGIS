@@ -1,6 +1,8 @@
 # LOGIS
 
-**Four studies asking one question: when a model does mathematics, is it using the structure or the surface?**
+### Studies on how language models handle mathematics
+
+**Four designs asking one question: when a model does mathematics, is it using the structure or the surface?**
 
 A model that has read the internet can produce correct mathematics for two very
 different reasons. It might be working from the rules in front of it, or it might
