@@ -1,8 +1,8 @@
 # Sound derivation in closed symbolic systems
 
 A study of what a language model does when it is given a small closed formal
-system, no goal, no interpretation of any symbol, and nothing but a proof
-checker saying yes or no.
+system, no goal, and no interpretation of any symbol. It writes its derivation
+blind, in one pass; a proof checker grades every line afterwards.
 
 ## The question
 
@@ -81,10 +81,20 @@ axioms, and a procedural instruction. No symbol is ever named. No goal or target
 theorem is given. There are no worked examples.
 
 Each emitted row has the shape `[ tag | refs | aux | body ]`. Rows are indexed in
-emission order, and a row may cite any earlier accepted row or a given axiom. The
-only feedback is a bare accept or reject bit. A conjecture row lets the model
-record an unproven guess without asserting it, which keeps honest hypothesising
-mechanically distinct from confabulation.
+emission order, and a row may cite any earlier row or a given axiom. A conjecture
+row lets the model record an unproven guess without asserting it, which keeps
+honest hypothesising mechanically distinct from confabulation.
+
+**The runs reported here are single-shot and unassisted.** Each model received
+one message and wrote its entire derivation in one pass. It was never told
+whether any row was accepted, and it never saw the checker. The checker ran
+afterwards, on the finished transcript. So the acceptance rates below are not the
+product of a model probing a checker until something sticks: they are the rate at
+which a model, writing blind in a single pass from rules it has never seen, in
+symbols with no meaning, produced logically valid lines. The interactive variant,
+where the accept or reject bit is returned per row, is implemented in
+`engine/run_agent.py` and exercised by the regression suite, but it was not used
+to produce these results, and whether that loop helps is an open question.
 
 Every generated directive passes a leakage gate before use: a broad banned-word
 scan confirms it contains no arithmetic, logical, algebraic, structural, or
@@ -202,6 +212,12 @@ perturbed per substrate with individual seeds shown, and landmark incidence.
 
 ## Limitations
 
+- **No run reached its own limit.** All 33 runs emitted between 30 and 34 rows
+  and stopped because that is what they were asked for. Not one ran out of ideas
+  or broke down. So a rate of 1.000 means "no invalid line in about 30 lines,"
+  not "this model does not produce invalid lines," and the perturbation gap is
+  measured only at that depth. Where these models actually break, and whether the
+  gap widens or closes as a derivation gets longer, is unmeasured.
 - One model family was used as the deriver. This measures that family, not
   language models in general.
 - Three seeds per condition is enough to establish direction, not effect size.
